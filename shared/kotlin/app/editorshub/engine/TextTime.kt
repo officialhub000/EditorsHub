@@ -1,6 +1,6 @@
 package app.editorshub.engine
 
-import app.absentmotion.compat.ForeignEffectIds
+import app.editorshub.compat.ForeignEffectIds
 import app.editorshub.model.FONT_AXIS
 import app.editorshub.model.XmlNode
 

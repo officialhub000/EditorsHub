@@ -1,4 +1,4 @@
-package app.absentmotion.compat
+package app.editorshub.compat
 
 import app.editorshub.model.Scene
 import org.junit.Assert.assertFalse

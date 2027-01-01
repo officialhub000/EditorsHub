@@ -400,7 +400,7 @@ internal object TestHooks {
         val path = intent.getStringExtra("xml") ?: return
         val raw = runCatching { Scene.parse(File(path).readText()) }.getOrElse { Log.e("AMTest", "cannot read $path", it); return }
         val parsed = if (!intent.getBooleanExtra("migrate", false)) raw else {
-            val result = app.absentmotion.compat.EffectMigration.read(activity, app.editorshub.effects.EffectCatalog.read(activity)).migrate(raw)
+            val result = app.editorshub.compat.EffectMigration.read(activity, app.editorshub.effects.EffectCatalog.read(activity)).migrate(raw)
             Log.i("AMTest", "migrated ${result.converted} dropped ${result.dropped}")
             result.scene
         }

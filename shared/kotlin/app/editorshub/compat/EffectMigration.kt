@@ -1,4 +1,4 @@
-package app.absentmotion.compat
+package app.editorshub.compat
 
 import android.graphics.BitmapFactory
 import app.editorshub.model.finiteFloat

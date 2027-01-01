@@ -1,6 +1,6 @@
 package app.editorshub.effects
 
-import app.absentmotion.compat.EffectMigration
+import app.editorshub.compat.EffectMigration
 import app.editorshub.model.Scene
 import app.editorshub.model.XmlNode
 import app.editorshub.model.keyframes

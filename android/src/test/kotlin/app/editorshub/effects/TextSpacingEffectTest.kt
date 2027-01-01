@@ -1,7 +1,7 @@
 package app.editorshub.effects
 
-import app.absentmotion.compat.EffectMigration
-import app.absentmotion.compat.ForeignEffectIds
+import app.editorshub.compat.EffectMigration
+import app.editorshub.compat.ForeignEffectIds
 import app.editorshub.editor.PivotEngine
 import app.editorshub.engine.TEXT_SPACING_EFFECT
 import app.editorshub.engine.animatesTextSpacing

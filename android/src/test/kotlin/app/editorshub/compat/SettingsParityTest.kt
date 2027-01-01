@@ -1,4 +1,4 @@
-package app.absentmotion.compat
+package app.editorshub.compat
 
 import app.editorshub.effects.EffectCatalog
 import app.editorshub.effects.EffectParam

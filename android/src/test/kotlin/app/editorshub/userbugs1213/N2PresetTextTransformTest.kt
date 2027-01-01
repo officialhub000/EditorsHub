@@ -1,6 +1,6 @@
 package app.editorshub.userbugs1213
 
-import app.absentmotion.compat.EffectMigration
+import app.editorshub.compat.EffectMigration
 import app.editorshub.editor.applyPreset
 import app.editorshub.editor.applyPresetToLayers
 import app.editorshub.effects.EffectCatalog

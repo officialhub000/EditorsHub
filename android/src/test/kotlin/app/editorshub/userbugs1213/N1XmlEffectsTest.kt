@@ -1,6 +1,6 @@
 package app.editorshub.userbugs1213
 
-import app.absentmotion.compat.EffectMigration
+import app.editorshub.compat.EffectMigration
 import app.editorshub.effects.EffectCatalog
 import app.editorshub.model.Scene
 import app.editorshub.model.XmlNode

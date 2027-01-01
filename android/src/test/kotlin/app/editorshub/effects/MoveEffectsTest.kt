@@ -1,6 +1,6 @@
 package app.editorshub.effects
 
-import app.absentmotion.compat.EffectMigration
+import app.editorshub.compat.EffectMigration
 import app.editorshub.export.frameTimeMs
 import app.editorshub.model.Layer
 import app.editorshub.model.Scene

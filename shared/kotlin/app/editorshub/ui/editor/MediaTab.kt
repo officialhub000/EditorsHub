@@ -129,9 +129,9 @@ private suspend fun EditorState.importPsdFile(context: Context, uri: Uri) {
             val rawName = app.editorshub.library.importFileName(context, uri)
             val title = rawName.substringAfterLast('/').substringAfterLast('\\').substringBeforeLast('.').ifBlank { "PSD" }
             val input = context.contentResolver.openInputStream(uri) ?: throw java.io.IOException("unreadable")
-            temp = input.use { app.absentmotion.compat.copyToTempPsd(it, dir) }
+            temp = input.use { app.editorshub.compat.copyToTempPsd(it, dir) }
             kotlinx.coroutines.currentCoroutineContext()[kotlinx.coroutines.Job]?.let { if (!it.isActive) throw kotlinx.coroutines.CancellationException() }
-            val result = app.absentmotion.compat.readPsd(temp, title, dir, fps = host.fps, durationMs = (end - start).coerceAtLeast(1))
+            val result = app.editorshub.compat.readPsd(temp, title, dir, fps = host.fps, durationMs = (end - start).coerceAtLeast(1))
             if (kotlinx.coroutines.currentCoroutineContext()[kotlinx.coroutines.Job]?.isActive == false) {
                 result.files.forEach { it.delete() }
                 throw kotlinx.coroutines.CancellationException()
@@ -140,7 +140,7 @@ private suspend fun EditorState.importPsdFile(context: Context, uri: Uri) {
         }
     } catch (e: kotlinx.coroutines.CancellationException) {
         throw e
-    } catch (e: app.absentmotion.compat.PsdError) {
+    } catch (e: app.editorshub.compat.PsdError) {
         say(e.text.resolve(context))
         return
     } catch (_: OutOfMemoryError) {
@@ -160,7 +160,7 @@ private suspend fun EditorState.importPsdFile(context: Context, uri: Uri) {
         say(context.getString(R.string.psd_empty))
         return
     }
-    val group = app.absentmotion.compat.psdLayerGroup(result, title, host, start, end)
+    val group = app.editorshub.compat.psdLayerGroup(result, title, host, start, end)
     edit { it.add(group, result.media) }
     if (scene.layer(group.id) == null) {
         result.files.forEach { it.delete() }
@@ -183,12 +183,12 @@ private suspend fun EditorState.importLottieFile(context: Context, uri: Uri) {
         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
             val title = app.editorshub.library.importFileName(context, uri).substringAfterLast('/').substringAfterLast('\\').substringBeforeLast('.')
             val bytes = context.contentResolver.openInputStream(uri)?.use { it.readAtMost(LottieMaxBytes + 1) } ?: throw java.io.IOException("unreadable")
-            if (bytes.size > LottieMaxBytes) throw app.absentmotion.compat.LottieError(app.editorshub.i18n.txt(R.string.lt_err_too_big))
-            title to app.absentmotion.compat.readLottieBytes(bytes, title, dir)
+            if (bytes.size > LottieMaxBytes) throw app.editorshub.compat.LottieError(app.editorshub.i18n.txt(R.string.lt_err_too_big))
+            title to app.editorshub.compat.readLottieBytes(bytes, title, dir)
         }
     } catch (e: kotlinx.coroutines.CancellationException) {
         throw e
-    } catch (e: app.absentmotion.compat.LottieError) {
+    } catch (e: app.editorshub.compat.LottieError) {
         say(e.text.resolve(context))
         return
     } catch (e: Exception) {
@@ -199,7 +199,7 @@ private suspend fun EditorState.importLottieFile(context: Context, uri: Uri) {
         working.cancel()
     }
     val (title, result) = outcome
-    val group = app.absentmotion.compat.lottieLayerGroup(result, title, host, start)
+    val group = app.editorshub.compat.lottieLayerGroup(result, title, host, start)
     edit { it.add(group, result.media) }
     if (scene.layer(group.id) == null) {
         result.files.forEach { it.delete() }

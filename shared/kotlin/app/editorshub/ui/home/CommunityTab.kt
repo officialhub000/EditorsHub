@@ -176,7 +176,7 @@ internal suspend fun downloadCommunityItem(context: app.editorshub.platform.Cont
     withContext(Dispatchers.IO) {
         val downloaded = runInterruptible { CommunityClient(context.cacheDir) { http }.download(item) }
         if (item.kind == CommunityKind.Preset) {
-            if (downloaded.extension != "absproj") addCommunityPreset(downloaded, PresetStore(context), MediaAccess.forApp(context), runCatching { app.absentmotion.compat.EffectMigration.read(context) }.getOrNull())
+            if (downloaded.extension != "absproj") addCommunityPreset(downloaded, PresetStore(context), MediaAccess.forApp(context), runCatching { app.editorshub.compat.EffectMigration.read(context) }.getOrNull())
             else if (!hasBundleHandler) app.editorshub.library.addPresetBundle(context, downloaded)
         }
         downloaded

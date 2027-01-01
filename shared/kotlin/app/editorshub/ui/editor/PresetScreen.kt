@@ -99,7 +99,7 @@ private val Grip get() = Am.Caption
 private val Chip get() = Am.OnDark
 
 internal suspend fun loadPresetList(store: PresetStore, context: android.content.Context): List<SavedPreset> =
-    withContext(Dispatchers.IO) { store.list(runCatching { app.absentmotion.compat.EffectMigration.read(context) }.getOrNull()) }
+    withContext(Dispatchers.IO) { store.list(runCatching { app.editorshub.compat.EffectMigration.read(context) }.getOrNull()) }
 
 internal fun presetShown(base: Layer, current: SavedPreset?): Layer = current?.layerFor(base.kind)?.let { applyPreset(base, it) } ?: base
 

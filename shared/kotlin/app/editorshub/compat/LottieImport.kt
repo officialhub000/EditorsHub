@@ -1,4 +1,4 @@
-package app.absentmotion.compat
+package app.editorshub.compat
 
 import app.editorshub.R
 import app.editorshub.i18n.UiText

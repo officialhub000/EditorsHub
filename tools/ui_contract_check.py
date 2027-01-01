@@ -81,7 +81,7 @@ class UiContracts(unittest.TestCase):
         self.assertIn('withContext(Dispatchers.IO) { presets.delete(p.id) }', tab)
         self.assertIn('runCatching { if (template) templates.rename(id, name) else presets.rename(id, name) }', tab)
         presets = source('ui/editor/PresetScreen.kt')
-        self.assertIn('withContext(Dispatchers.IO) { store.list(runCatching { app.absentmotion.compat.EffectMigration.read(context) }.getOrNull()) }', presets)
+        self.assertIn('withContext(Dispatchers.IO) { store.list(runCatching { app.editorshub.compat.EffectMigration.read(context) }.getOrNull()) }', presets)
         self.assertIn('withContext(Dispatchers.IO) { runCatching { store.delete(id) }', presets)
         self.assertIn('withContext(Dispatchers.IO) { runCatching { store.rename(id, title) }', presets)
         self.assertEqual(2, presets.count('renamePresetReported(store, context, preset.id, title)'))

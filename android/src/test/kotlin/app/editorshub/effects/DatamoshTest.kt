@@ -1,7 +1,7 @@
 package app.editorshub.effects
 
 import app.editorshub.shapeLayer
-import app.absentmotion.compat.EffectMigration
+import app.editorshub.compat.EffectMigration
 import app.editorshub.model.Layer
 import app.editorshub.model.MOSH_STEPS
 import app.editorshub.model.Scene
