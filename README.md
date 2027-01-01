@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="docs/logo.png" alt="AbsentMotion" width="128" height="128">
+  <img src="docs/logo.png" alt="EditorsHub" width="128" height="128">
 </p>
 
-# AbsentMotion
+# EditorsHub
 
 <p align="center">
-  <a href="https://github.com/Comett1225/AbsentMotion/releases/latest"><img alt="Latest version" src="https://img.shields.io/github/v/release/Comett1225/AbsentMotion?label=latest%20version&style=for-the-badge&color=f07850"></a>
-  <a href="https://github.com/Comett1225/AbsentMotion/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/Comett1225/AbsentMotion/total?label=downloads&style=for-the-badge&color=2b2b33"></a>
+  <a href="https://github.com/officialhub000/EditorsHub/releases/latest"><img alt="Latest version" src="https://img.shields.io/github/v/release/officialhub000/EditorsHub?label=latest%20version&style=for-the-badge&color=f07850"></a>
+  <a href="https://github.com/officialhub000/EditorsHub/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/officialhub000/EditorsHub/total?label=downloads&style=for-the-badge&color=2b2b33"></a>
   <a href="LICENSE"><img alt="Licence: Apache-2.0" src="https://img.shields.io/badge/licence-Apache--2.0-2b2b33?style=for-the-badge"></a>
   <a href="#requirements"><img alt="Android 8 and newer" src="https://img.shields.io/badge/Android-8%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white"></a>
 </p>
@@ -17,15 +17,15 @@
   <a href="https://forms.gle/6bY8KBPMKc2iUypV6"><img alt="Report a bug" src="https://img.shields.io/badge/Report-a%20bug-2b2b33?style=for-the-badge"></a>
   <a href="https://forms.gle/5ZohVpB2eBPvzhu4A"><img alt="Suggest a feature" src="https://img.shields.io/badge/Suggest-a%20feature-2b2b33?style=for-the-badge"></a>
   <a href="https://absentmotion.com/effects/index.html"><img alt="All effects" src="https://img.shields.io/badge/All-effects-2b2b33?style=for-the-badge"></a>
-  <a href="https://github.com/Comett1225/AbsentMotion/releases"><img alt="All versions" src="https://img.shields.io/badge/All-versions-2b2b33?style=for-the-badge"></a>
+  <a href="https://github.com/officialhub000/EditorsHub/releases"><img alt="All versions" src="https://img.shields.io/badge/All-versions-2b2b33?style=for-the-badge"></a>
 </p>
 <p align="center">
-  <a href="https://discord.gg/xXEHj8Sx8X"><img alt="Join the Discord" src="https://img.shields.io/badge/Discord-Join%20the%20AbsentMotion%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white"></a>
+  <a href="https://discord.gg/xXEHj8Sx8X"><img alt="Join the Discord" src="https://img.shields.io/badge/Discord-Join%20the%20EditorsHub%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white"></a>
   <br>
   <sub>Found a bug or have an idea? Come tell us on Discord.</sub>
 </p>
 
-AbsentMotion is a free, open-source alternative to CapCut and Alight Motion: a motion graphics, animation and video
+EditorsHub is a free, open-source alternative to CapCut and Alight Motion: a motion graphics, animation and video
 editor for Android phones, tablets and Chromebooks. Everything runs on your device and it works without
 an internet connection. There is no subscription, no account and no advertising, and your projects never leave your device.
 
@@ -55,7 +55,7 @@ Any value (position, size, rotation, 3D tilt, skew, opacity, colour, shape and e
 <details>
 <summary><strong>More than 260 effects</strong></summary>
 
-Colour, blur, distort, stylize, noise, keying, Move (Auto-Shake, Oscillate, Swing, Spin, Random Displacement, Random Jitter, Pulse, Echo, Offset, Move Along Path, true motion blur, Parenting Helper, Scale Assist), Repeat (linear, radial, grid, along a path, scatter, with a delay and random variation per copy), 3D objects (cube, sphere, torus, prisms, raster extrude and more), Text (typewriter reveal, per-letter transforms, shaking letters, talking blips, font weight, scramble, count up, timecode), ASCII art, Copy Background (an adjustment layer), VHS, Datamosh, Glass, Displacement Map, **2D Bones** (bend a picture like a puppet), **Audio React** and **Audio Spectrum** (effects that follow the sound) and many more, with animated previews, presets and a "New" category. More effects come in packs from **More Effects** and the **Community**, made by creators and signed by AbsentMotion. [Check out all the effects](https://absentmotion.com/effects/index.html).
+Colour, blur, distort, stylize, noise, keying, Move (Auto-Shake, Oscillate, Swing, Spin, Random Displacement, Random Jitter, Pulse, Echo, Offset, Move Along Path, true motion blur, Parenting Helper, Scale Assist), Repeat (linear, radial, grid, along a path, scatter, with a delay and random variation per copy), 3D objects (cube, sphere, torus, prisms, raster extrude and more), Text (typewriter reveal, per-letter transforms, shaking letters, talking blips, font weight, scramble, count up, timecode), ASCII art, Copy Background (an adjustment layer), VHS, Datamosh, Glass, Displacement Map, **2D Bones** (bend a picture like a puppet), **Audio React** and **Audio Spectrum** (effects that follow the sound) and many more, with animated previews, presets and a "New" category. More effects come in packs from **More Effects** and the **Community**, made by creators and signed by EditorsHub. [Check out all the effects](https://absentmotion.com/effects/index.html).
 
 </details>
 
@@ -155,7 +155,7 @@ English, English (UK), Indonesian, Hindi, Portuguese (Brazil), Portuguese (Portu
 
 ## Offline use
 
-AbsentMotion works fully offline and nothing in it depends on the internet. It only goes online for optional things you choose: the font library (you can also add your own fonts), downloading the models of the AI tools (background removal, captions and others), checking for updates, and the Video Downloader. **Edit from phone** only uses your own Wi-Fi.
+EditorsHub works fully offline and nothing in it depends on the internet. It only goes online for optional things you choose: the font library (you can also add your own fonts), downloading the models of the AI tools (background removal, captions and others), checking for updates, and the Video Downloader. **Edit from phone** only uses your own Wi-Fi.
 
 ## Requirements
 
@@ -165,7 +165,7 @@ There is one build, `universal`, and it contains no Google libraries at all. The
 
 ## Install on Android
 
-Download the universal APK (`AbsentMotion-*-universal.apk`) and open it on your phone or Chromebook; Android installs it like any other app. The one file works on every device: modern 64-bit phones, older 32-bit phones, and Intel/AMD Chromebooks and emulators. If Android asks, allow installs from your browser or file manager once.
+Download the universal APK (`EditorsHub-*-universal.apk`) and open it on your phone or Chromebook; Android installs it like any other app. The one file works on every device: modern 64-bit phones, older 32-bit phones, and Intel/AMD Chromebooks and emulators. If Android asks, allow installs from your browser or file manager once.
 
 Updates are offered inside the app: **Settings** > **Updates** > **Download update** > **Install and restart**.
 
@@ -175,16 +175,16 @@ Updates are offered inside the app: **Settings** > **Updates** > **Download upda
 
 - **Later:** more physics effects, a pre-render that updates itself after changes, and a documented Tools API.
 
-## Updates to AbsentMotion
+## Updates to EditorsHub
 
 There will be weekly updates at minimum, whether it's bug patches, improvement to the engine or new features.
 
 ## Limits / Problems
 
-AbsentMotion is a young project. Please know these before you rely on it:
+EditorsHub is a young project. Please know these before you rely on it:
 
 - **Some Alight Motion effects are still missing.** - Please if you're able to, make sure to make an issue for anything that isn't implemented correctly or is broken. If you can't or don't want to use GitHub issues, use the [bug report form](https://forms.gle/6bY8KBPMKc2iUypV6) instead.
-- **It's a new project, so it needs lots of feedback.** Tell us what breaks, what is confusing and what is missing: [GitHub issues](https://github.com/Comett1225/AbsentMotion/issues), the [bug report form](https://forms.gle/6bY8KBPMKc2iUypV6) or the [feature request form](https://forms.gle/5ZohVpB2eBPvzhu4A). Check the [roadmap](https://absentmotion.com/roadmap.html) before suggesting something, it might already be planned.
+- **It's a new project, so it needs lots of feedback.** Tell us what breaks, what is confusing and what is missing: [GitHub issues](https://github.com/officialhub000/EditorsHub/issues), the [bug report form](https://forms.gle/6bY8KBPMKc2iUypV6) or the [feature request form](https://forms.gle/5ZohVpB2eBPvzhu4A). Check the [roadmap](https://absentmotion.com/roadmap.html) before suggesting something, it might already be planned.
 
 ## Why?
 
@@ -194,7 +194,7 @@ Everything in this app is completely free, you will pay for NOTHING. You will ha
 
 ## File compatibility
 
-AbsentMotion can open scene XML files and `.amproj` packages exported from Alight Motion, and it exports scene XML in the same format. Effects that AbsentMotion does not include are kept in the file and are not drawn. AbsentMotion saves its own packages as `.absproj`. It also imports Adobe Animate `.fla` files from Flash CS5 and later. AbsentMotion is an independent project. It is not affiliated with, endorsed by or sponsored by Adobe, Alight Creative, Alight Motion, ByteDance or CapCut. Adobe Animate, Alight Motion and CapCut are trademarks of their owners. [Alight Motion compatibility](docs/ALIGHT_COMPATIBILITY.md) lists every Alight effect and how it comes across.
+EditorsHub can open scene XML files and `.amproj` packages exported from Alight Motion, and it exports scene XML in the same format. Effects that EditorsHub does not include are kept in the file and are not drawn. EditorsHub saves its own packages as `.absproj`. It also imports Adobe Animate `.fla` files from Flash CS5 and later. EditorsHub is an independent project. It is not affiliated with, endorsed by or sponsored by Adobe, Alight Creative, Alight Motion, ByteDance or CapCut. Adobe Animate, Alight Motion and CapCut are trademarks of their owners. [Alight Motion compatibility](docs/ALIGHT_COMPATIBILITY.md) lists every Alight effect and how it comes across.
 
 ## Building
 
@@ -213,23 +213,23 @@ Read [`CONTRIBUTING.md`](CONTRIBUTING.md) before opening a pull request. To repo
 
 ## Credits
 
-Thanks to [TrueMotion](https://github.com/Mushroom65/TrueMotion) by Mushroom65, a project based on AbsentMotion, for feature
+Thanks to [TrueMotion](https://github.com/Mushroom65/TrueMotion) by Mushroom65, a project based on EditorsHub, for feature
 ideas, including the Particles effect.
 
-Thanks to [Absent Motion Pro](https://github.com/duplexspy/AbsentMotion-pro) by duplexspy, a project based on AbsentMotion,
+Thanks to [Absent Motion Pro](https://github.com/duplexspy/EditorsHub-pro) by duplexspy, a project based on EditorsHub,
 for suggesting online font search.
 
-Thanks to [AbsentMotion](https://github.com/skybord32222/AbsentMotion) by skybord32222, a project based on AbsentMotion, for the
+Thanks to [EditorsHub](https://github.com/skybord32222/EditorsHub) by skybord32222, a project based on EditorsHub, for the
 physics code that Text Physics is built on.
 
-Thanks to [dexkaua](https://github.com/dexkaua/AbsentMotionteste/tree/codex/font-library-desktop) for the desktop font library
-work that informed the font import fixes, and for the [selective Paste Style](https://github.com/dexkaua/AbsentMotion/tree/codex/selective-paste-style)
+Thanks to [dexkaua](https://github.com/dexkaua/EditorsHubteste/tree/codex/font-library-desktop) for the desktop font library
+work that informed the font import fixes, and for the [selective Paste Style](https://github.com/dexkaua/EditorsHub/tree/codex/selective-paste-style)
 work that Paste Style options are based on.
 
 Thanks to [krutkrutaya](https://github.com/krutkrutaya), [sanzydev](https://github.com/sanzydev), [Hada45](https://github.com/Hada45)
 and [Mandrusian](https://github.com/Mandrusian) for the features and fixes they contributed, listed in each release's notes.
 
-Thanks to [Schnitt](https://github.com/fleurdeur/Schnitt), a project based on AbsentMotion, for the ideas behind markers from MIDI files and the swinging bones in
+Thanks to [Schnitt](https://github.com/fleurdeur/Schnitt), a project based on EditorsHub, for the ideas behind markers from MIDI files and the swinging bones in
 2D Bones. The code here was written separately.
 
 Thanks to platinumcm ([discord.gg/devizon](https://discord.gg/devizon)) for the preview cache and editing speed-ups they measured
@@ -242,9 +242,9 @@ photographs. The voice and music splitter uses [Spleeter](https://github.com/dee
 
 ## Licence
 
-AbsentMotion 5.5 and later is released under the [Apache License 2.0](LICENSE). You may use, change and share it, also in
-closed-source apps, as long as you keep [`NOTICE`](NOTICE) and show its credit, "Based on AbsentMotion by the AbsentMotion
-authors, https://github.com/Comett1225/AbsentMotion", where your app lists licences or credits. Versions 5.0 to 5.4.6 were
+EditorsHub 5.5 and later is released under the [Apache License 2.0](LICENSE). You may use, change and share it, also in
+closed-source apps, as long as you keep [`NOTICE`](NOTICE) and show its credit, "Based on EditorsHub by the EditorsHub
+authors, https://github.com/officialhub000/EditorsHub", where your app lists licences or credits. Versions 5.0 to 5.4.6 were
 released under the GNU General Public License v3.0 (GPL-3.0) and stay under it; 4.x and earlier were released under the
 Apache License 2.0. Some media decoders in FFamp are based on FFmpeg and stay under the LGPL (listed in FFamp's
 `LGPL_FILES.md`). See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for the third-party software it uses (Skia,

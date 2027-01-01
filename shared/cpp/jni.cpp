@@ -21,7 +21,7 @@
 #include "text.h"
 #include "textanim.h"
 
-#define JNI_FN(name) Java_app_absentmotion_engine_NativeEngine_##name
+#define JNI_FN(name) Java_app_editorshub_engine_NativeEngine_##name
 
 namespace {
 am::Engine* engineOf(jlong handle) { return reinterpret_cast<am::Engine*>(handle); }

@@ -4,7 +4,7 @@ Alles op het tabblad **Community** wordt door een mens gecontroleerd voordat het
 
 ## Wat je kunt delen
 
-- Projecten en voorinstellingen die je in AbsentMotion hebt gemaakt: edits, sjablonen, intro's, tekstanimaties, overgangen, effectstapels.
+- Projecten en voorinstellingen die je in EditorsHub hebt gemaakt: edits, sjablonen, intro's, tekstanimaties, overgangen, effectstapels.
 - De edit, het project, de voorinstelling of de art van iemand anders, als je die persoon noemt: schrijf in de beschrijving wie het heeft gemaakt.
 - Afbeeldingen, video's, muziek, geluiden en lettertypen, gemaakt door jou of door iemand die je in de beschrijving noemt.
 - Effecten die je zelf hebt geschreven, of effecten waarvan de licentie delen toestaat: zet in de beschrijving waar ze vandaan komen.
@@ -25,11 +25,11 @@ Alles op het tabblad **Community** wordt door een mens gecontroleerd voordat het
 
 ## Goed om te weten
 
-- Houd het geschikt voor iedereen. Mensen van alle leeftijden gebruiken AbsentMotion.
+- Houd het geschikt voor iedereen. Mensen van alle leeftijden gebruiken EditorsHub.
 - Projectbundels mogen tot 20 MB zijn, voorinstellingen tot 1 MB en effecten tot 512 KB.
 - Elk effect heeft een miniatuur nodig die het laat zien, in twee maten: een kleine (192 × 192 WebP, stilstaand of geanimeerd tot 3 seconden) en een grote (720 × 720 WebP), elk tot 150 KB.
 - Items worden gedeeld onder CC BY 4.0: iedereen mag ze gebruiken en aanpassen, als de maker wordt genoemd.
 - De naam op je item is de makersnaam die je typt. Zet er niets persoonlijks in.
 - De beheerder bepaalt wat online komt en kan een item op elk moment verwijderen.
 - Om een item te melden gebruik je het meldformulier in **Over** of de Discord-server.
-- Als iets wat jij hebt gemaakt hier is gedeeld en je wilt dat het wordt verwijderd, laat het ons weten op de AbsentMotion-Discordserver (**Instellingen > Lid worden van Discord**).
+- Als iets wat jij hebt gemaakt hier is gedeeld en je wilt dat het wordt verwijderd, laat het ons weten op de EditorsHub-Discordserver (**Instellingen > Lid worden van Discord**).

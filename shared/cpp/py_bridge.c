@@ -120,7 +120,7 @@ static jstring fail(JNIEnv* env, const char* message) {
     return (*env)->NewStringUTF(env, message);
 }
 
-JNIEXPORT jstring JNICALL Java_app_absentmotion_tools_PyEngine_nativeStart(JNIEnv* env, jclass cls, jobjectArray libs, jstring home) {
+JNIEXPORT jstring JNICALL Java_app_editorshub_tools_PyEngine_nativeStart(JNIEnv* env, jclass cls, jobjectArray libs, jstring home) {
     if (started) return NULL;
     if (!vm) {
         jmethodID found = (*env)->GetStaticMethodID(env, cls, "call", "([B)[B");
@@ -150,7 +150,7 @@ JNIEXPORT jstring JNICALL Java_app_absentmotion_tools_PyEngine_nativeStart(JNIEn
     return failed ? fail(env, problem) : NULL;
 }
 
-JNIEXPORT jint JNICALL Java_app_absentmotion_tools_PyEngine_nativeRun(JNIEnv* env, jclass cls, jstring code) {
+JNIEXPORT jint JNICALL Java_app_editorshub_tools_PyEngine_nativeRun(JNIEnv* env, jclass cls, jstring code) {
     (void)cls;
     if (!started) return -2;
     const char* text = (*env)->GetStringUTFChars(env, code, NULL);

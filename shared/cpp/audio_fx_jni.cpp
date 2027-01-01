@@ -157,7 +157,7 @@ void apply(Unit& unit, const float* p) {
 }
 
 extern "C" JNIEXPORT jlong JNICALL
-Java_app_absentmotion_audio_NativeFx_nativeCreate(JNIEnv* env, jclass, jintArray kinds, jint rate, jint maxBlock) {
+Java_app_editorshub_audio_NativeFx_nativeCreate(JNIEnv* env, jclass, jintArray kinds, jint rate, jint maxBlock) {
     const jsize count = kinds ? env->GetArrayLength(kinds) : 0;
     if (count <= 0 || static_cast<std::size_t>(count) > dsp::Chain::capacity) return 0;
     std::vector<jint> list(static_cast<std::size_t>(count));
@@ -176,7 +176,7 @@ Java_app_absentmotion_audio_NativeFx_nativeCreate(JNIEnv* env, jclass, jintArray
 }
 
 extern "C" JNIEXPORT jboolean JNICALL
-Java_app_absentmotion_audio_NativeFx_nativeSet(JNIEnv* env, jclass, jlong handle, jfloatArray values) {
+Java_app_editorshub_audio_NativeFx_nativeSet(JNIEnv* env, jclass, jlong handle, jfloatArray values) {
     Rack* rack = rackOf(handle);
     if (!rack || !values || static_cast<std::size_t>(env->GetArrayLength(values)) != rack->values) return JNI_FALSE;
     auto* data = static_cast<float*>(env->GetPrimitiveArrayCritical(values, nullptr));
@@ -196,7 +196,7 @@ Java_app_absentmotion_audio_NativeFx_nativeSet(JNIEnv* env, jclass, jlong handle
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_app_absentmotion_audio_NativeFx_nativeProcess(JNIEnv* env, jclass, jlong handle, jfloatArray data, jint frames) {
+Java_app_editorshub_audio_NativeFx_nativeProcess(JNIEnv* env, jclass, jlong handle, jfloatArray data, jint frames) {
     Rack* rack = rackOf(handle);
     if (!rack || !data || frames <= 0) return;
     const jint available = env->GetArrayLength(data) / 2;
@@ -209,7 +209,7 @@ Java_app_absentmotion_audio_NativeFx_nativeProcess(JNIEnv* env, jclass, jlong ha
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_app_absentmotion_audio_NativeFx_nativeReset(JNIEnv*, jclass, jlong handle) {
+Java_app_editorshub_audio_NativeFx_nativeReset(JNIEnv*, jclass, jlong handle) {
     if (Rack* rack = rackOf(handle)) {
         rack->chain.reset();
         rack->fresh = true;
@@ -217,7 +217,7 @@ Java_app_absentmotion_audio_NativeFx_nativeReset(JNIEnv*, jclass, jlong handle) 
 }
 
 extern "C" JNIEXPORT jint JNICALL
-Java_app_absentmotion_audio_NativeFx_nativeLatency(JNIEnv*, jclass, jlong handle) {
+Java_app_editorshub_audio_NativeFx_nativeLatency(JNIEnv*, jclass, jlong handle) {
     Rack* rack = rackOf(handle);
     if (!rack) return 0;
     jint total = 0;
@@ -229,6 +229,6 @@ Java_app_absentmotion_audio_NativeFx_nativeLatency(JNIEnv*, jclass, jlong handle
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_app_absentmotion_audio_NativeFx_nativeDestroy(JNIEnv*, jclass, jlong handle) {
+Java_app_editorshub_audio_NativeFx_nativeDestroy(JNIEnv*, jclass, jlong handle) {
     delete rackOf(handle);
 }

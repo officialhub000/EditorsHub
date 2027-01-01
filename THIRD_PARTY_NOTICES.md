@@ -1,10 +1,10 @@
 # Third-party notices
 
-AbsentMotion 5.5 and later is licensed under the Apache License 2.0 (see `LICENSE` and `NOTICE`); 5.0 to 5.4.6 were released
+EditorsHub 5.5 and later is licensed under the Apache License 2.0 (see `LICENSE` and `NOTICE`); 5.0 to 5.4.6 were released
 under the GNU General Public License, version 3, and stay under it, and 4.x and earlier under the Apache License 2.0. It
 contains, links against, bundles or downloads the third-party software listed below. Each entry names the component, the version the build used
-on 2026-10-18 (AbsentMotion 2.1.0), its licence, its copyright line, where to find it and where AbsentMotion uses it. Copyright lines are
-copied from the licence files that ship with the vendored or checked-out sources; where AbsentMotion has no such
+on 2026-10-18 (EditorsHub 2.1.0), its licence, its copyright line, where to find it and where EditorsHub uses it. Copyright lines are
+copied from the licence files that ship with the vendored or checked-out sources; where EditorsHub has no such
 file the entry says "see upstream" instead of guessing.
 
 Full licence texts for the C and C++ libraries are in the appendix at the end of this file. The Apache License 2.0 text
@@ -26,7 +26,7 @@ dependency is added, removed or upgraded, update this file in the same change.
 
 ## 1. Engine libraries
 
-AbsentMotion's renderer is C++ on top of Skia. Skia and the libraries it needs are built from source (see
+EditorsHub's renderer is C++ on top of Skia. Skia and the libraries it needs are built from source (see
 `docs/BUILD.md`) and linked statically into the engine library, `libamengine.so`. Speech recognition lives in a second
 library, `libwhisper_jni.so`, loaded only when captions are generated.
 
@@ -49,7 +49,7 @@ together with Skia.
 #### FreeType
 
 - Version: 2.14.2 (the copy in Skia's dependency set).
-- Licence: the FreeType Licence (FTL). FreeType is dual licensed (FTL or GPL-2.0-or-later); AbsentMotion uses it under
+- Licence: the FreeType Licence (FTL). FreeType is dual licensed (FTL or GPL-2.0-or-later); EditorsHub uses it under
   the FTL. Text in appendix A.2.
 - Copyright: the FTL asks for this credit line, reproduced here as it requires: "Portions of this software are
   copyright © 1996-2026 The FreeType Project (https://freetype.org). All rights reserved."
@@ -223,24 +223,24 @@ together with Skia.
 - Copyright: Copyright (c) 2017-2026 Fabrice Bellard, Copyright (c) 2017-2024 Charlie Gordon, Copyright (c) 2023-2026 Ben Noordhuis,
   Copyright (c) 2023-2026 Saúl Ibarra Corretgé.
 - URL: https://github.com/quickjs-ng/quickjs
-- Used in: custom tools. Android builds it as its own library, `libamtool.so`, together with AbsentMotion's own WebAssembly interpreter
+- Used in: custom tools. Android builds it as its own library, `libamtool.so`, together with EditorsHub's own WebAssembly interpreter
   (`shared/cpp/tool_wasm.c`, not third-party code); the computer apps build both into the desktop engine library.
 
 ### FFamp (desktop apps and 64-bit Android apps)
 
 - Version: the commit of the `third_party/FFamp` submodule this release was built from.
 - Licence: FFamp's own code is under the Apache License 2.0 (`third_party/FFamp/LICENSE`, text in appendix A.21). FFamp
-  (Fast Forward Absent Multimedia Project) is written by the AbsentMotion project itself, from the public specifications and
+  (Fast Forward Absent Multimedia Project) is written by the EditorsHub project itself, from the public specifications and
   the operating-system documentation. Some of its decoders (Windows Media Audio, VC-1 and older Windows video, H.264, AAC,
   AC-3 and E-AC-3, ALAC, TTA, ADPCM, ProRes, DV, H.263, the VA-API decoding on Linux, and shared bit-reading and transform
   code) are based on FFmpeg's code and stay under the GNU Lesser General Public License, version 2.1 or later (text in
   appendix A.29, mpg123's copy), as a separate LGPL part of FFamp: `third_party/FFamp/LGPL_FILES.md` lists every one of
   those files, and `third_party/FFamp/docs/NOTICE.md` names the FFmpeg files and copyright holders each comes from. LAME,
   mpg123 and libde265 below are LGPL libraries as well. The LGPL parts are linked into the app together with FFamp; the
-  complete source of FFamp and of AbsentMotion is published, so anyone can change those parts and build the app again with
+  complete source of FFamp and of EditorsHub is published, so anyone can change those parts and build the app again with
   them. Its H.264 encoder, its MPEG-4 Part 2 (DivX, Xvid) and MPEG-1/MPEG-2 video decoders and its VA-API encoding are
   written from the specifications and contain no code from other projects.
-- Copyright: Copyright (c) 2026 the AbsentMotion project.
+- Copyright: Copyright (c) 2026 the EditorsHub project.
 - Used in: the macOS app (Apple silicon and Intel), which reads, plays, exports and converts media through it: its own
   readers and writers for MP4, MOV, Matroska, WebM, Ogg, WAV and transport streams on top of the system's VideoToolbox,
   AudioToolbox and AVFoundation. It is linked statically into `libamdesktop.dylib`.
@@ -400,7 +400,7 @@ FFamp's H.264 decoder is built with NASM, a build tool that is not part of the a
 ### Video downloader add-on (downloaded on request, not part of the app)
 
 The Video Downloader in Tools needs an add-on that the user downloads once, after the app has shown its size. Nothing
-of it is in the app, except for CPython on iPhone and iPad (below) and AbsentMotion's own small bridge library, `libampy.so` (Apache-2.0, The AbsentMotion authors),
+of it is in the app, except for CPython on iPhone and iPad (below) and EditorsHub's own small bridge library, `libampy.so` (Apache-2.0, The EditorsHub authors),
 which loads the downloaded Python at run time, and the Python glue `assets/downloader/am_dl.py` (Apache-2.0). Settings
 can remove the add-on.
 
@@ -476,7 +476,7 @@ can remove the add-on.
 
 - Version: `ggml-tiny-my.bin` (77,691,730 bytes, SHA-256
   `d56f024dec3567dafe0d9bcbde60092665e50b28b3486585d2c3a480aff4b4bb`, pinned in the app), converted to the ggml format.
-  Published as an asset of the `whisper-my-v1` release of https://github.com/kaleedbg-cloud/AbsentMotion.
+  Published as an asset of the `whisper-my-v1` release of https://github.com/kaleedbg-cloud/EditorsHub.
 - Licence: Apache-2.0 (text in appendix A.21), based on OpenAI whisper-tiny.
 - Copyright: thantzinphyo.
 - URL: https://huggingface.co/thantzinphyo/Whisper-Tiny-Myanmar-Full-Fine-Tune
@@ -497,7 +497,7 @@ can remove the add-on.
 ### AI Enhance models (Real-ESRGAN)
 
 - Version: `realesr-general-x4v3`, `realesr-general-wdn-x4v3` and `realesr-animevideov3` from the Real-ESRGAN release
-  v0.2.5.0, converted to ncnn (fp16). The general models were converted for AbsentMotion; the converted files are
+  v0.2.5.0, converted to ncnn (fp16). The general models were converted for EditorsHub; the converted files are
   published as assets of this repository's `ai-models-1` release. The computer-only `realesrgan-x4plus` and
   `realesrgan-x4plus-anime` ncnn models are distributed via this repository's `ai-models-5` release.
 - Licence: BSD-3-Clause (text in appendix A.19).
@@ -510,10 +510,10 @@ can remove the add-on.
 ### AI background removal 2.0
 
 - Version: `absent-cutout.bin` with `absent-cutout-768.param` and `absent-cutout-1024.param` (ncnn, fp16), published as
-  assets of this repository's `ai-models-3` release (the fourth training round, used from AbsentMotion 4.4; earlier
+  assets of this repository's `ai-models-3` release (the fourth training round, used from EditorsHub 4.4; earlier
   versions download the previous round from `ai-models-2`).
 - Licence: Apache-2.0, including the pretrained weights it contains. The Apache-2.0 text is in appendix A.21.
-- Copyright: The AbsentMotion authors.
+- Copyright: The EditorsHub authors.
 - Used in: "Remove Background" on images when AI background removal 2.0 is chosen (Latest version). Downloaded once
   after that choice, checked against its SHA-256, and removable in Settings.
 
@@ -522,7 +522,7 @@ can remove the add-on.
 - Version: `absent-cutout-s.bin` with `absent-cutout-s-512.param` (ncnn, fp16), published as assets of this repository's
   `ai-models-9` release.
 - Licence: Apache-2.0, including the pretrained weights it contains. The Apache-2.0 text is in appendix A.21.
-- Copyright: The AbsentMotion authors.
+- Copyright: The EditorsHub authors.
 - Used in: "Remove Background" on images when Standard is chosen. Downloaded the first time it is needed and checked
   against its SHA-256. Without it the app uses the built-in model below.
 - Pretrained encoder: `timm/mobilenetv4_conv_medium.e500_r256_in1k`, revision `ad66898c045c1b5223ea3f2c0830b74cf2e75bac`,
@@ -533,13 +533,13 @@ can remove the add-on.
 
 ### Background removal model (built in)
 
-- Version: `android/src/foss/assets/absent_bg.abg` (2,943,735 bytes, SHA-256
+- Version: `android/src/foss/assets/editors_bg.abg` (2,943,735 bytes, SHA-256
   `9bfbfcba996eb0b0b4f5da03d7dcbce704f5b8810101eb92f62b9e6d44465439`), a small segmentation network trained for
-  AbsentMotion; weights stored as 8-bit integers and expanded to 32-bit floats on load. Its inference code,
-  `shared/cpp/absent_bg/`, is part of AbsentMotion.
+  EditorsHub; weights stored as 8-bit integers and expanded to 32-bit floats on load. Its inference code,
+  `shared/cpp/editors_bg/`, is part of EditorsHub.
 - Licence: Apache-2.0 ("Original student architectures, training scripts and C++ runtime: Apache License 2.0."),
   subject to the source notices and the CC BY attribution below.
-- Copyright: The AbsentMotion authors.
+- Copyright: The EditorsHub authors.
 - Used in: "Remove Background" on videos, and on images when the Standard model above is missing or cannot run.
   It runs on the device and nothing is downloaded.
 - Pretrained encoder: `timm/mobilenetv3_large_100.ra_in1k`, revision `96f46a1c52932f27492dff66c72378eb99b443a7`,
@@ -553,15 +553,15 @@ can remove the add-on.
   COCO 2017 training set (https://cocodataset.org) and 10,224 from Open Images V7
   (https://storage.googleapis.com/openimages/web/factsfigures_v7.html). Changes: resized; JPEG re-encoded. Image
   rights remain with individual creators. No picture is part of this repository or the app. The creator, title, source page and licence of every picture are listed in the file
-  `AbsentMotion-training-image-credits.txt`, attached to the `ai-models-3` release of this repository
-  (https://github.com/Comett1225/AbsentMotion/releases/download/ai-models-3/AbsentMotion-training-image-credits.txt); it is
+  `EditorsHub-training-image-credits.txt`, attached to the `ai-models-3` release of this repository
+  (https://github.com/officialhub000/EditorsHub/releases/download/ai-models-3/EditorsHub-training-image-credits.txt); it is
   not part of this repository.
 - COCO annotations: training/ground-truth masks are based on COCO Consortium annotations under CC BY 4.0 (union of all
   annotated instances, resized). Citation: Tsung-Yi Lin et al., Microsoft COCO: Common Objects in Context, ECCV 2014.
 - Open Images labels and metadata: Google LLC, CC BY 4.0; Kuznetsova et al., The Open Images Dataset V4, IJCV 2020.
 - Teacher: the training masks were made by BiRefNet_lite, revision `aa62cd87eafb9cc43056d08ef3615a14628b831d`
   (https://huggingface.co/ZhengPeng7/BiRefNet_lite), MIT License, Copyright (c) 2024 ZhengPeng. The teacher only made
-  labels: none of its weights or code are in AbsentMotion. Its card states training on DIS-TR; no DIS images were
+  labels: none of its weights or code are in EditorsHub. Its card states training on DIS-TR; no DIS images were
   used.
 
 ### Reduce Noise model (DPDFNet)
@@ -569,12 +569,12 @@ can remove the add-on.
 - Version: the `dpdfnet2_48khz_hr` model of https://github.com/ceva-ip/DPDFNet (code at commit
   `9bd9844a227bb6aa57e55588d8d0e961fcff1c46`), taken from `onnx/dpdfnet2_48khz_hr.onnx` (SHA-256
   `7f0575a5cec0ba4ffd8f8bd657e06d007e4ccdd955d76faab922b9d3291dc14b`) of https://huggingface.co/Ceva-IP/DPDFNet at
-  revision `dd6818d00f50c836fed43a6243ebe49116de5964`. For AbsentMotion the network up to its mask and deep filter
+  revision `dd6818d00f50c836fed43a6243ebe49116de5964`. For EditorsHub the network up to its mask and deep filter
   coefficients was converted to ncnn as `dpdfnet2_48khz_hr.param` (34,409 bytes, SHA-256
   `1f3b7a165ade5af678ff16617a252cd30a7a81ad0d184bd194050852277edd5c`) and `dpdfnet2_48khz_hr.bin` (10,327,188 bytes,
   SHA-256 `fb1e77583c6e1aa4e384345c431838068f6cf55f33ada51bef5446451e756e65`), with the initial normalisation state
   added to the weights. The files are published as assets of this repository's `ai-models-9` release. The STFT, the
-  mask and the deep filter are run by AbsentMotion's own code in `shared/cpp/dpdfnet/`; no DPDFNet code is included.
+  mask and the deep filter are run by EditorsHub's own code in `shared/cpp/dpdfnet/`; no DPDFNet code is included.
 - Licence: Apache-2.0 for the code and the weights (text in appendix A.21).
 - Copyright: Ceva, Inc.; DPDFNet by Daniel Rika, Nino Sapir and Ido Gus, "DPDFNet: Boosting DeepFilterNet2 via
   Dual-Path RNN" (2025).
@@ -586,13 +586,13 @@ can remove the add-on.
 ### Reduce Noise model (DeepFilterNet3)
 
 - Version: the DeepFilterNet3 checkpoint `models/DeepFilterNet3.zip` (`checkpoints/model_120.ckpt.best`) of
-  https://github.com/Rikorose/DeepFilterNet at commit `7b14b895fe7fc42cab72b4a4c1e49c982bd6404b`. For AbsentMotion its
+  https://github.com/Rikorose/DeepFilterNet at commit `7b14b895fe7fc42cab72b4a4c1e49c982bd6404b`. For EditorsHub its
   weights were converted to the file `deepfilternet3.amdf` (4,297,222 bytes, SHA-256
   `ed99240a1f8c60b13c6419f56762fbc86c2925dd6df98ad653553b3c316b7aa5`): batch normalisation folded into scale and bias,
   large tensors stored as 16-bit floats. The file is published as an asset of this repository's `ai-models-6` release.
-  It is run by AbsentMotion's own code in `shared/cpp/deepfilter/`, which follows the DeepFilterNet3 network and the
+  It is run by EditorsHub's own code in `shared/cpp/deepfilter/`, which follows the DeepFilterNet3 network and the
   feature and STFT code of libDF; no DeepFilterNet code is included.
-- Licence: MIT or Apache-2.0, at your option; AbsentMotion uses it under MIT (text in appendix A.33).
+- Licence: MIT or Apache-2.0, at your option; EditorsHub uses it under MIT (text in appendix A.33).
 - Copyright: Copyright (c) 2021 Hendrik Schröter.
 - URL: https://github.com/Rikorose/DeepFilterNet
 - Used in: Reduce Noise, when an earlier version of the app downloaded it and the DPDFNet model above is not on the
@@ -637,7 +637,7 @@ can remove the add-on.
 
 - Version: the `2stems` weights of https://github.com/deezer/spleeter, taken from the ONNX files in the
   `source-separation-models` release of https://github.com/k2-fsa/sherpa-onnx and converted to ncnn (fp16) as `spleeter-2stems-voice.param`, `spleeter-2stems-voice.bin`, `spleeter-2stems-rest.param` and
-  `spleeter-2stems-rest.bin`. The sound is taken apart and put together by AbsentMotion's own code. Published as assets of
+  `spleeter-2stems-rest.bin`. The sound is taken apart and put together by EditorsHub's own code. Published as assets of
   this repository's `ai-models-10` release.
 - Licence: MIT (text in appendix A.39).
 - Copyright: Copyright (c) 2019-present, Deezer SA.
@@ -661,7 +661,7 @@ can remove the add-on.
 - Version: `shared/assets/faces/face_detection_yunet_2023mar.onnx` (232,589 bytes, SHA-256
   `8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4`), the YuNet face detector of the OpenCV Zoo, unchanged,
   from https://github.com/opencv/opencv_zoo/tree/eb9f4f2d4b79b58e5513b5d25d5f0243a8357bf4/models/face_detection_yunet. It is
-  run by AbsentMotion's own code in `shared/cpp/faces/`; no OpenCV code is included.
+  run by EditorsHub's own code in `shared/cpp/faces/`; no OpenCV code is included.
 - Licence: MIT (text in appendix A.32).
 - Copyright: Copyright (c) 2020 Shiqi Yu.
 - URL: https://github.com/opencv/opencv_zoo (model trained with https://github.com/ShiqiYu/libfacedetection.train)
@@ -672,7 +672,7 @@ can remove the add-on.
 - Version: `shared/assets/tracking/nanotrack_backbone_sim.onnx` (1,056,849 bytes, SHA-256
   `530bdd0cd00f19afab79a863e71ba71e3312395a5dc9151af675082bdaaa2fc4`) and `shared/assets/tracking/nanotrack_head_sim.onnx` (726,198 bytes, SHA-256
   `0d8c0637be849f092cc7236cae02e55c8b9455ebe37ba50601d6115db4247cd9`), the NanoTrack V2 tracker, unchanged, from
-  https://github.com/HonglinChu/SiamTrackers/tree/248663fde6bf7c40190cf10ee396d5662919ecd3/NanoTrack/models/nanotrackv2. These are the same weights OpenCV's TrackerNano uses. They are run by AbsentMotion's own code in
+  https://github.com/HonglinChu/SiamTrackers/tree/248663fde6bf7c40190cf10ee396d5662919ecd3/NanoTrack/models/nanotrackv2. These are the same weights OpenCV's TrackerNano uses. They are run by EditorsHub's own code in
   `shared/cpp/faces/`; the tracking steps follow OpenCV's TrackerNano (Apache-2.0).
 - Licence: Apache-2.0 (text in appendix A.21), from `NanoTrack/LICENSE` of the same repository.
 - Copyright: Copyright (c) Honglin Chu and the SiamTrackers contributors (no copyright line is given upstream).
@@ -682,10 +682,10 @@ can remove the add-on.
 ### Point tracking model (built in)
 
 - Version: `shared/assets/tracking/point_tracker.net` (3,537,192 bytes, SHA-256
-  `188b635f3bc8fe5ca19af68b35735c22f5cf3c0f523f84ebcbf5f3c57fd26eb3`), a small network trained for AbsentMotion; weights stored as 8-bit integers and expanded on load. Its inference
-  code, `shared/cpp/tracker/`, is part of AbsentMotion.
+  `188b635f3bc8fe5ca19af68b35735c22f5cf3c0f523f84ebcbf5f3c57fd26eb3`), a small network trained for EditorsHub; weights stored as 8-bit integers and expanded on load. Its inference
+  code, `shared/cpp/tracker/`, is part of EditorsHub.
 - Licence: Apache-2.0. The Apache-2.0 text is in appendix A.21.
-- Copyright: The AbsentMotion authors.
+- Copyright: The EditorsHub authors.
 - Used in: Track Motion. It runs on the device and nothing is downloaded.
 
 ### Beat model (built in)
@@ -702,7 +702,7 @@ can remove the add-on.
   `2d42d3445a64e55a70e811f2c583348f994603296d3744bff89d10283cdf0e0a`),
   `shared/assets/beats/main.weights` (2,473,376 bytes, SHA-256
   `50aa63b905c4402b309d71b2b35a953c8c9f3c55f8499b4b3fb1e7d351d35517`). The sound is prepared and the marks are placed by
-  AbsentMotion's own code; no Beat This! code is included.
+  EditorsHub's own code; no Beat This! code is included.
 - Licence: MIT for the code and the published weights (text in appendix A.40).
 - Copyright: Copyright (c) 2024 Institute of Computational Perception, JKU Linz, Austria; Beat This! by Francesco Foscarin, Jan
   Schlüter and Gerhard Widmer, "Beat this! Accurate beat tracking without DBN postprocessing", ISMIR 2024.
@@ -795,7 +795,7 @@ inspected for a `META-INF/NOTICE` file.
 
 ### Desktop app (macOS, Windows and Linux)
 
-The desktop apps (`pc/`) bundle the Java runtime and the jars below in the app folder (`AbsentMotion.app/Contents/app` on
+The desktop apps (`pc/`) bundle the Java runtime and the jars below in the app folder (`EditorsHub.app/Contents/app` on
 macOS, the install folder's `app` folder on Windows, `lib/app` on Linux). Versions are the ones the macOS arm64 build of 2026-11-04 resolved
 (`./gradlew -p pc dependencies --configuration runtimeClasspath` and the jars in the built app); the Intel Mac, Windows
 and Linux builds use the same versions with their own Skiko native jar. Skia and FFamp are listed in section 1.
@@ -810,7 +810,7 @@ and Linux builds use the same versions with their own Skiko native jar. Skia and
   runtime that carry a different licence are listed next.
 - Copyright: Copyright (c) Oracle and/or its affiliates and the OpenJDK contributors.
 - URL: https://openjdk.org/
-- Used in: runs the app. The runtime sits unchanged in `AbsentMotion.app/Contents/runtime` (macOS), `runtime` (Windows) and `lib/runtime` (Linux),
+- Used in: runs the app. The runtime sits unchanged in `EditorsHub.app/Contents/runtime` (macOS), `runtime` (Windows) and `lib/runtime` (Linux),
   so it can be replaced with another build of OpenJDK 21. Its own `legal` folder there holds the licence files per module
   (`LICENSE`, `ADDITIONAL_LICENSE_INFO`, `ASSEMBLY_EXCEPTION`) and the full texts of the parts below.
 
@@ -889,8 +889,8 @@ in another file format, under the SIL Open Font License 1.1) and a test font mad
 
 ### Adobe Animate file format references (no code included)
 
-The importer for Adobe Animate `.fla` and XFL files (`compat/FlaImport.kt`) was written for AbsentMotion from published
-descriptions of the format. No code from these projects is in AbsentMotion; they are named because their descriptions were read:
+The importer for Adobe Animate `.fla` and XFL files (`compat/FlaImport.kt`) was written for EditorsHub from published
+descriptions of the format. No code from these projects is in EditorsHub; they are named because their descriptions were read:
 
 - xfl2svg, Copyright (c) 2021 PluieElectrique, MIT licence, https://github.com/PluieElectrique/xfl2svg (the shape edge
   format and how edges join into filled shapes).
@@ -899,7 +899,7 @@ descriptions of the format. No code from these projects is in AbsentMotion; they
 
 ### Beat and onset detection algorithms
 
-The beat marker and Beat Link detector (`shared/kotlin/app/absentmotion/audio/Beats.kt`) implements a Kotlin port of the
+The beat marker and Beat Link detector (`shared/kotlin/app/editorshub/audio/Beats.kt`) implements a Kotlin port of the
 SuperFlux onset detection function and the librosa tempogram and dynamic-programming beat tracker:
 
 - **librosa** (https://github.com/librosa/librosa), ISC License:
@@ -929,8 +929,8 @@ SuperFlux onset detection function and the librosa tempogram and dynamic-program
 
 ### Time Slice effect references (no code included)
 
-The Time Slice effect (`shared/cpp/styles.cpp`, `shared/kotlin/app/absentmotion/model/FeedbackTrail.kt`) was written for
-AbsentMotion. It redraws the layer at an earlier or later moment inside each strip or ring instead of reading pixels out of
+The Time Slice effect (`shared/cpp/styles.cpp`, `shared/kotlin/app/editorshub/model/FeedbackTrail.kt`) was written for
+EditorsHub. It redraws the layer at an earlier or later moment inside each strip or ring instead of reading pixels out of
 a frame buffer, so no code from these projects could be reused; they are named because their behaviour was studied:
 
 - ofxSlitScan, Copyright (c) 2010, 2011 James George, MIT licence, https://github.com/obviousjim/ofxSlitScan (a time
@@ -983,7 +983,7 @@ When Settings > Editor > Emoji Style is set to Android, text layers draw emoji w
 
 ### Google Fonts
 
-AbsentMotion contains 50 font families that work without a network connection, and offers 100 more that the
+EditorsHub contains 50 font families that work without a network connection, and offers 100 more that the
 app downloads from Google's font servers (`fonts.googleapis.com`, `fonts.gstatic.com`) when a user picks one. A downloaded
 family keeps its own licence: the SIL Open Font License 1.1, the Apache License 2.0 or the Ubuntu Font Licence 1.0, as stated
 for that family at https://fonts.google.com/. Text a user sets in any of these fonts belongs to the user.
@@ -1059,7 +1059,7 @@ The icon sets used in the user interface, and their licences, are listed in `doc
 The placeholder pictures of My Presets (`shared/assets/presets/placeholders/*.webp`) are made by
 `tools/preset_placeholders.py`. Three are crops of CC0 1.0 photographs listed below: "Ruby Mountain refected in Diablo
 Lake" (hills), "Seattle Kerry Park Skyline" (city) and "Sunset rolling waves" (ocean). `shapes.webp` is drawn from code:
-circles, rectangles and lines, original to AbsentMotion and covered by its own licence.
+circles, rectangles and lines, original to EditorsHub and covered by its own licence.
 
 ### Effect thumbnail photos
 
@@ -1072,7 +1072,7 @@ small thumbnails and one photograph ship: `shared/assets/effects/sample.webp` (5
 portrait Rhodes" made by `tools/effect_thumbs.py --sample`, on which the app previews added and downloaded effects. The
 other photographs are not in the repository or the app. Which effect uses which photograph, the crop and the effect
 settings are in `tools/effect_showcase.json`. The green and black backgrounds of the Chroma Key and Luma Key thumbnails
-are drawn by the script. The thumbnails of Community effects (in the AbsentMotion Community repository, not in this
+are drawn by the script. The thumbnails of Community effects (in the EditorsHub Community repository, not in this
 repository or the app) are rendered by `tools/community_thumbs.py` on five of the same photographs.
 
 The pictures of the help (`site/assets/img/*.webp`) are annotated screenshots of the app, made by `tools/help_shots.py`.
@@ -1145,11 +1145,11 @@ only when a user adds a pack and keep their own licences:
 
 - Toji Motion: effects by Toji Motion and Tanryu, collected by anxyis in https://github.com/anxyis/anxy-patches, under the GNU
   General Public License, version 3 (text in appendix A.37). The pack is a separate work under that licence; it is not
-  part of AbsentMotion. `tools/alight_fx/overrides.json`, which the pack's converter uses and which quotes short lines of
+  part of EditorsHub. `tools/alight_fx/overrides.json`, which the pack's converter uses and which quotes short lines of
   these effects' shader code, is under the same licence; it is a build tool and not part of the app.
 - Ultra Motion: effects collected by Ultra Motion from many modders (https://github.com/Hibandd122/AlightMotionUltra); no
   licence is given.
-- Gold Motion: effects written new by the AbsentMotion project under CC BY 4.0, inspired by Gold Motion and its creator; the
+- Gold Motion: effects written new by the EditorsHub project under CC BY 4.0, inspired by Gold Motion and its creator; the
   pack holds no files or code of Gold Motion. The logo on its tile belongs to Gold Motion and only names it.
 
 ---
@@ -6405,7 +6405,7 @@ THE SOFTWARE.
 ### A.37 GNU General Public License, version 3
 
 The licence that the GNU Lesser General Public License, version 3, of libde265 (A.30) adds its permissions to, and the
-licence of the Toji Motion effect pack. From the `LICENSE` file of AbsentMotion 5.0 to 5.4.6.
+licence of the Toji Motion effect pack. From the `LICENSE` file of EditorsHub 5.0 to 5.4.6.
 
 ~~~~text
                     GNU GENERAL PUBLIC LICENSE

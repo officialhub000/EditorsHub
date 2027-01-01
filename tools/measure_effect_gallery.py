@@ -14,7 +14,7 @@ THRESHOLDS = {
     "normal": {"rss_mb": 128.0, "p95_ms": 34.0, "jank_percent": 15.0},
 }
 PHASES = [
-    ("baseline", "Open AbsentMotion and stay on the Home screen."),
+    ("baseline", "Open EditorsHub and stay on the Home screen."),
     ("effects", "Open the Effects browser and wait until the category tiles are visible."),
     ("pack_preview", "Open the AE pack (463 effects) or all official packs (1044 effects) and let the import preview list appear. Scroll it up and down."),
     ("install", "Press Add and wait until the effects are installed and the dialog closes."),
@@ -122,7 +122,7 @@ def sample_phase(adb, package, seconds, interval):
 def main():
     parser = argparse.ArgumentParser(description="Measure effect gallery RSS and frame times (see docs/EFFECT_MEMORY.md)")
     parser.add_argument("--serial", default="", help="adb device serial (optional)")
-    parser.add_argument("--package", default="app.absentmotion", help="application id")
+    parser.add_argument("--package", default="app.editorshub", help="application id")
     parser.add_argument("--profile", choices=["low", "normal"], default="low", help="profile selected in the app settings for this run")
     parser.add_argument("--seconds", type=float, default=15.0, help="measurement seconds per phase")
     parser.add_argument("--interval", type=float, default=0.5, help="RSS sampling interval")

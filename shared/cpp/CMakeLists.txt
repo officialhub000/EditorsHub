@@ -33,9 +33,9 @@ target_include_directories(rnnoise PUBLIC ${RNNOISE_DIR}/include PRIVATE ${RNNOI
 target_compile_definitions(rnnoise PRIVATE RNNOISE_BUILD)
 target_compile_options(rnnoise PRIVATE -O3 -fvisibility=hidden)
 
-add_library(absent_bg OBJECT absent_bg/absent_bg.cpp absent_bg_jni.cpp)
-set_target_properties(absent_bg PROPERTIES POSITION_INDEPENDENT_CODE ON)
-target_compile_options(absent_bg PRIVATE -O3 -fvisibility=hidden)
+add_library(editors_bg OBJECT editors_bg/editors_bg.cpp editors_bg_jni.cpp)
+set_target_properties(editors_bg PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_compile_options(editors_bg PRIVATE -O3 -fvisibility=hidden)
 
 add_library(motion_tracker OBJECT tracker/tracker.cpp tracker/net.cpp tracker_jni.cpp)
 set_target_properties(motion_tracker PROPERTIES POSITION_INDEPENDENT_CODE ON)
@@ -65,7 +65,7 @@ list(TRANSFORM SKIA_LIBS APPEND .a)
 target_link_libraries(amengine PRIVATE
     -Wl,--start-group ${SKIA_LIBS} -Wl,--end-group
     -Wl,--gc-sections
-    rnnoise absent_bg motion_tracker face_detector deep_filter m vulkan android nativewindow jnigraphics mediandk EGL GLESv3 log)
+    rnnoise editors_bg motion_tracker face_detector deep_filter m vulkan android nativewindow jnigraphics mediandk EGL GLESv3 log)
 
 set(LAME_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../../third_party/lame)
 set(LAME_SOURCES bitstream encoder fft gain_analysis id3tag lame mpglib_interface newmdct presets psymodel quantize

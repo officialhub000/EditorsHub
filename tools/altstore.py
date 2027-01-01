@@ -35,8 +35,8 @@ def news(version):
 def source(info, rights, size, text, date, older):
     version = info["CFBundleShortVersionString"]
     entry = {"version": version, "buildVersion": info["CFBundleVersion"], "date": date, "localizedDescription": text,
-             "downloadURL": "%s/releases/download/v%s/AbsentMotion-%s-ios.ipa" % (REPO, version, version), "size": size, "minOSVersion": info["MinimumOSVersion"]}
-    about = ("AbsentMotion is a free and open source motion graphics, animation and video editor. Everything runs on your device and works offline. "
+             "downloadURL": "%s/releases/download/v%s/EditorsHub-%s-ios.ipa" % (REPO, version, version), "size": size, "minOSVersion": info["MinimumOSVersion"]}
+    about = ("EditorsHub is a free and open source motion graphics, animation and video editor. Everything runs on your device and works offline. "
              "No account, no ads, no subscription, and your projects stay with you.\n\n"
              "• Layers on a timeline: shapes, text, pictures, videos, sound, drawings, groups and 3D models\n"
              "• Keyframes and easing curves for every value\n"
@@ -44,12 +44,12 @@ def source(info, rights, size, text, date, older):
              "• Motion tracking, masks, speed ramps, captions from speech\n"
              "• Export as MP4, MOV, GIF, sound or pictures\n"
              "• Opens projects from Alight Motion\n\n"
-             "AbsentMotion is an independent project and is not affiliated with Alight Motion.\n\n" + SITE_URL)
+             "EditorsHub is an independent project and is not affiliated with Alight Motion.\n\n" + SITE_URL)
     return {
-        "name": "AbsentMotion", "subtitle": "Free motion graphics and video editor", "description": about, "iconURL": BASE + "icon.png", "headerURL": BASE + "header.png",
+        "name": "EditorsHub", "subtitle": "Free motion graphics and video editor", "description": about, "iconURL": BASE + "icon.png", "headerURL": BASE + "header.png",
         "website": SITE_URL, "tintColor": "#FF5C35", "featuredApps": [info["CFBundleIdentifier"]],
         "apps": [{
-            "name": "AbsentMotion", "bundleIdentifier": info["CFBundleIdentifier"], "developerName": "AbsentMotion", "subtitle": "Free motion graphics and video editor",
+            "name": "EditorsHub", "bundleIdentifier": info["CFBundleIdentifier"], "developerName": "EditorsHub", "subtitle": "Free motion graphics and video editor",
             "localizedDescription": about, "iconURL": BASE + "icon.png", "tintColor": "#FF5C35", "category": "photo-video",
             "screenshots": [BASE + p.name for p in sorted(SOURCE.parent.glob("[0-9].jpg"))],
             "versions": [entry] + [v for v in older if v["version"] != version],

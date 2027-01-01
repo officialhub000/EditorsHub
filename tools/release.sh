@@ -36,7 +36,7 @@ path.write_text(re.sub(r"^versionCode=.*$", f"versionCode={code}", text, flags=r
 BUMP
 fi
 version=$(sed -n 's/^versionName=//p' version.properties)
-echo "AbsentMotion $version (versionCode $(sed -n 's/^versionCode=//p' version.properties))"
+echo "EditorsHub $version (versionCode $(sed -n 's/^versionCode=//p' version.properties))"
 
 printf '\n== Quick check before the long builds\n'
 tools/check.sh --quick
@@ -54,7 +54,7 @@ printf '\n== Android: the universal release APK (all three ABIs in one file)\n'
 [ -f third_party/skia/out/android-arm-compat/libskia.a ] || sh tools/build_skia.sh compat32
 [ -f third_party/skia/out/android-x64-compat/libskia.a ] || sh tools/build_skia.sh compat-x64
 [ -x build/sksl_check/sksl_check ] || sh tools/sksl_check/build.sh
-out=build/release/AbsentMotion-$version
+out=build/release/EditorsHub-$version
 mkdir -p build/release
 ./gradlew :app:assembleUniversalRelease -q
 mv android/build/outputs/apk/universal/release/app-universal-release.apk "$out-universal.apk"

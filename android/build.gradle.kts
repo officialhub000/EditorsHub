@@ -24,7 +24,7 @@ if (toolVerificationOff && gradle.startParameter.taskNames.any { it.contains("Re
 }
 
 android {
-    namespace = "app.absentmotion"
+    namespace = "app.editorshub"
 
     packaging {
         jniLibs { useLegacyPackaging = true }
@@ -32,15 +32,15 @@ android {
     }
 
     androidResources {
-        ignoreAssetsPatterns += listOf("!.svn", "!.git", "!.ds_store", "!*.scc", ".*", "<dir>_*", "!CVS", "!thumbs.db", "!picasa.ini", "!*~", "!absent_bg.abg")
+        ignoreAssetsPatterns += listOf("!.svn", "!.git", "!.ds_store", "!*.scc", ".*", "<dir>_*", "!CVS", "!thumbs.db", "!picasa.ini", "!*~", "!editors_bg.abg")
     }
     compileSdk = 37
     ndkVersion = "30.0.16248370"
 
     defaultConfig {
-        applicationId = if (testCopy) "app.absentmotion.test" else if (testerBuild) "app.absentmotion.tester" else "app.absentmotion"
+        applicationId = if (testCopy) "app.editorshub.test" else if (testerBuild) "app.editorshub.tester" else "app.editorshub"
         if (testCopy) versionNameSuffix = "-test"
-        manifestPlaceholders["appLabel"] = if (testCopy) "AbsentMotion Test" else if (testerBuild) "AbsentMotion Tester" else "AbsentMotion"
+        manifestPlaceholders["appLabel"] = if (testCopy) "EditorsHub Test" else if (testerBuild) "EditorsHub Tester" else "EditorsHub"
         minSdk = 33
         targetSdk = 37
         versionCode = appVersion.getProperty("versionCode").toInt()

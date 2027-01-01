@@ -1,4 +1,4 @@
-# Building AbsentMotion
+# Building EditorsHub
 
 From a fresh checkout to a running Android app and the release files. The project is a Kotlin/Compose user interface
 with a C++ engine on top of Skia, which is built from source.
@@ -120,7 +120,7 @@ Skia from section 5 must be in place first.
 
 The universal APK holds all three ABIs, so it installs on 64-bit ARM phones, 32-bit ARM phones and x86_64 Chromebooks
 and emulators alike; Android loads the libraries for the device's own ABI and ignores the rest. CMake picks the matching
-compat Skia output (`out/android-arm64-compat`, `out/android-arm-compat` or `out/android-x64-compat`) by `ANDROID_ABI`. On x86_64 the engine's NEON paths (`absent_bg`) fall back to
+compat Skia output (`out/android-arm64-compat`, `out/android-arm-compat` or `out/android-x64-compat`) by `ANDROID_ABI`. On x86_64 the engine's NEON paths (`editors_bg`) fall back to
 plain C++, `libwhisper_jni.so` uses the x86_64 baseline (SSE4.2) and `libwhisper_jni_fast.so` is built with AVX2, FMA and F16C and is only
 loaded when the CPU has them (`nativeFastCaptionCpu`); ncnn picks its SSE, AVX, FMA and AVX-512 code at run time (its int8 and bf16 variants are off, as on ARM). The Video Downloader stays
 off on x86_64 because its Python bundle is aarch64 only. The emulators on Apple silicon cannot run x86_64: check the APK with
@@ -133,18 +133,18 @@ Outputs: `android/build/outputs/apk/<flavour>/<type>/app-<flavour>-<type>.apk`, 
 - **Release signing:** `assembleUniversalRelease` signs with the key named in a git-ignored `signing.properties` in the project root
   (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`); without that file the release APK is left unsigned (`app-<flavour>-release-unsigned.apk`),
   and you sign it yourself with `apksigner`. Debug builds (`assembleUniversalDebug`) are signed with the debug key for your own phone. Make a release key with
-  `keytool -genkeypair -v -keystore release.jks -alias absentmotion -keyalg RSA -keysize 4096 -validity 10000` and never
+  `keytool -genkeypair -v -keystore release.jks -alias editorshub -keyalg RSA -keysize 4096 -validity 10000` and never
   commit it.
 - **The Universal build (`universal`):** the one Android build, for Android 8 and newer (`minSdk = 26`) on every ABI. It uses the universal
   sources and assets under `android/src/universal`, links the API 28
-  Skia (CMake option `AM_COMPAT`), and gates the features it leaves out with `Tier` (`shared/kotlin/app/absentmotion/Tier.kt`: every `Feature`
+  Skia (CMake option `AM_COMPAT`), and gates the features it leaves out with `Tier` (`shared/kotlin/app/editorshub/Tier.kt`: every `Feature`
   says whether it is in Universal; left-out ones are shown locked with "Needs Android 13 (Latest version)"). Below Android 13 video export renders
   into its own GPU buffer and copies it into the encoder with OpenGL ES (`encoder_copy.cpp`), because the encoder's input surface cannot always be a
   Vulkan swapchain there; with the OpenGL back end the engine draws into the encoder's surface directly at every Android version. Below Android 9
   `Image.getHardwareBuffer` does not exist, so the video decoder gets its frames from the NDK `AImageReader` (`cpp/ndk_images.cpp`,
   `media/DecodedFrames.kt`), whose `AImage_getHardwareBuffer` works from Android 8; Vulkan 1.1 functions are looked up at run time so the engine
   still loads where `libvulkan` is older. `tools/api_floor.py --min 26` checks its native API floor and `tools/compat/tier_check.py` checks the feature gating.
-- **32-bit ARM:** the universal APK carries `armeabi-v7a` libraries built from the same sources; the NEON paths of `absent_bg` and the faster
+- **32-bit ARM:** the universal APK carries `armeabi-v7a` libraries built from the same sources; the NEON paths of `editors_bg` and the faster
   caption library are arm64 only, so 32-bit runs the portable code. Apple silicon cannot run 32-bit ARM, so emulators there cannot run it: check it
   with `tools/api_floor.py --abi armeabi-v7a --min 26` and `tools/apk_check.py`, and test it on a real 32-bit phone.
 - **Drawing back ends:** the engine (`shared/cpp/engine.cpp`) starts Skia's Graphite on Vulkan 1.1. When Vulkan cannot start, or when
@@ -173,9 +173,9 @@ Outputs: `android/build/outputs/apk/<flavour>/<type>/app-<flavour>-<type>.apk`, 
   `AM_PACKAGE=<app id>` points the device tools at a debug copy installed under another app id (an `applicationIdSuffix`), so a
   device that has the real app can be tested without touching it.
 - **A test copy beside the real app:** add `-PamTest=true` to any Android build (for example
-  `./gradlew -PamTest=true :app:assembleUniversalDebug`). The APK is `app.absentmotion.test`, named **AbsentMotion Test**, with `-test` after the
+  `./gradlew -PamTest=true :app:assembleUniversalDebug`). The APK is `app.editorshub.test`, named **EditorsHub Test**, with `-test` after the
   version. It installs next to the normal app with its own projects and settings, so a test build never touches the real one, and it cannot
-  update itself. Pair it with `AM_PACKAGE=app.absentmotion.test` for the device tools.
+  update itself. Pair it with `AM_PACKAGE=app.editorshub.test` for the device tools.
 
 - **Assets in the APK:** the task `packLanguages` (`android/build.gradle.kts`) copies `shared/assets` into the APK without the translated help pages
   and effect names, and adds one gzip pack per language (`assets/langpacks/<tag>.pack`), which the app unpacks the first time that language is
@@ -185,15 +185,15 @@ Outputs: `android/build/outputs/apk/<flavour>/<type>/app-<flavour>-<type>.apk`, 
   translated pages outside their pack, or a universal APK that carries a 30 fps picture. `tools/effect_thumbs.py` saves every picture again at a
   slightly lower quality when its bytes happen to spell a word that `tools/publish_check.sh` refuses.
 - **Baseline profile:** `android/src/main/baseline-prof.txt` names the app's own classes that run when the app starts, a project opens and the
-  editor is used: one `HSPL<class>*;->**(**)**` rule and one `L<class>*;` rule for each outer class under `app/absentmotion`. The Android
+  editor is used: one `HSPL<class>*;->**(**)**` rule and one `L<class>*;` rule for each outer class under `app/editorshub`. The Android
   Gradle plugin merges it with the profiles the libraries bring and puts the result in the APK (`assets/dexopt/baseline.prof`), and the phone
   compiles those methods ahead of time instead of interpreting them (in the background after the first start; it costs about 13 MB of storage
   for compiled code). To refresh the list, install a release build on a rooted emulator, run
-  `adb shell cmd package compile --reset app.absentmotion`, use the app (start it, open a project, play, select a layer, open the panels and the
+  `adb shell cmd package compile --reset app.editorshub`, use the app (start it, open a project, play, select a layer, open the panels and the
   **+** menu, export, visit the Home tabs and Settings), save the profile with `adb shell kill -USR1 <pid>` and dump it:
-  `adb shell cmd package dump-profiles --dump-classes-and-methods app.absentmotion` on Android 14 (it prints where it saved the text), or
-  `profman --dump-classes-and-methods --profile-file=/data/misc/profiles/cur/0/app.absentmotion/primary.prof --apk=<base.apk> --dex-location=<base.apk>`
-  on Android 8.1. Write the two rules for every outer class under `app/absentmotion` in the dump. A rule for a class that no longer exists
+  `adb shell cmd package dump-profiles --dump-classes-and-methods app.editorshub` on Android 14 (it prints where it saved the text), or
+  `profman --dump-classes-and-methods --profile-file=/data/misc/profiles/cur/0/app.editorshub/primary.prof --apk=<base.apk> --dex-location=<base.apk>`
+  on Android 8.1. Write the two rules for every outer class under `app/editorshub` in the dump. A rule for a class that no longer exists
   does nothing.
 
 The signing helper uses each APK's manifest minimum Android version and build-tools 37.0.0. `python3 tools/apk_check.py <apk> [<apk> ...]` checks signatures at every supported API through 37, resource-table and native-library packaging, ELF alignment (16 KB pages on arm64 and x86_64, 4 KB on 32-bit ARM), and matching app IDs, versions and certificates across the supplied APKs. Use `--unsigned` for unsigned CI output and `--libraries <folder>` to check only the 16 KB alignment of built `.so` files. Signed APKs must carry the release certificate pinned as `RELEASE_SIGNER` in `UpdateSource.kt`, the key the in-app updater accepts. This validates packaging; installation and runtime testing on emulators and real devices remain necessary.
@@ -216,7 +216,7 @@ The unit test tasks name what the tests read as inputs (the shared assets and te
 `version.properties`), so Gradle runs the tests again when one of those changes and skips them otherwise. A test that reads another file needs
 its own `inputs` line in `android/build.gradle.kts` or `pc/build.gradle.kts`.
 
-`tools/publish_check.sh` also refuses a commit or tag that is not signed as `AbsentMotion <noreply@absentmotion.invalid>` (commits made on
+`tools/publish_check.sh` also refuses a commit or tag that is not signed as `EditorsHub <noreply@editorshub.invalid>` (commits made on
 GitHub's website carry GitHub as committer), an attribution line (`Co-Authored-By:`) in a commit or tag message, a link whose target names a
 refused word, and a file name it cannot read back (a quote, a backslash or a control character).
 
@@ -228,7 +228,7 @@ than 15% slower; run it yourself after any change that adds work per frame), bui
 of the universal flavour (signed as described in section 6), runs the full `tools/check.sh` against that build, and then `tools/api_floor.py`,
 `tools/apk_check.py` and `tools/publish_check.sh --apk` on every APK. When a step fails, a bumped version is put back. Results:
 
-- `build/release/AbsentMotion-<version>-universal.apk` (the universal flavour: one APK for every Android device)
+- `build/release/EditorsHub-<version>-universal.apk` (the universal flavour: one APK for every Android device)
 
 The in-app updater downloads the same universal APK on every device, whatever its ABI.
 

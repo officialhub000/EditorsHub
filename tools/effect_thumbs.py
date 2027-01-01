@@ -43,7 +43,7 @@ FREE = {"cc0", "pd"}
 CREDITED = {"cc-by-3.0", "cc-by-4.0"}
 EASE = "cubicBezier 0.37 0 0.63 1"
 TYPES = {"point": "vec2", "color": "color", "switch": "bool", "text": "string"}
-UA = {"User-Agent": "AbsentMotion-effect-thumbs/1.0"}
+UA = {"User-Agent": "EditorsHub-effect-thumbs/1.0"}
 
 
 def adb(*args):
@@ -384,7 +384,7 @@ class Batch:
         adb("shell", "rm", "-r", "/data/local/tmp/am-xml")
         adb("logcat", "-c")
         adb("shell", "am", "force-stop", PKG)
-        adb("shell", "am", "start", "-n", f"{PKG}/app.absentmotion.MainActivity", "--es", "batch", f"{APP_PATH}/list.txt")
+        adb("shell", "am", "start", "-n", f"{PKG}/app.editorshub.MainActivity", "--es", "batch", f"{APP_PATH}/list.txt")
         seen, moved = 0, time.time()
         while "batch done" not in (log := adb("logcat", "-d", "-s", "AMTest")):
             if log.count(" ok=") != seen:

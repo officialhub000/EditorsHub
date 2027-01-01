@@ -4,13 +4,13 @@ group: Help
 order: 2
 summary: What the app keeps, what it sends, and the license it is released under.
 ---
-AbsentMotion does not collect, store or share personal data. There is no account, no advertising, no analytics and no tracking. This page summarizes the privacy policy; the full text is in the file [PRIVACY.md](@privacy-file) of the source code.
+EditorsHub does not collect, store or share personal data. There is no account, no advertising, no analytics and no tracking. This page summarizes the privacy policy; the full text is in the file [PRIVACY.md](@privacy-file) of the source code.
 
 ## Your projects and media
 
 Projects, imported pictures, videos and audio, and everything you export stay on your phone. The photo, video and audio permissions let the app show your library and use the files you pick, on the phone. Nothing is uploaded.
 
-The camera and microphone permissions are only used by the in-app camera, while it is open. Recordings are saved on the phone. Backups are written to Documents/AbsentMotion on the phone and stay there.
+The camera and microphone permissions are only used by the in-app camera, while it is open. Recordings are saved on the phone. Backups are written to Documents/EditorsHub on the phone and stay there.
 
 While an export runs, the app shows its progress in a notification, so the export can continue when you switch to another app. On Android 13 and newer it asks for the notification permission at the first export; exports work the same if you say no.
 
@@ -31,7 +31,7 @@ The app asks for the internet permission for these things only:
 - **Links you give the app.** When you paste or drop an `https` link to a picture or video, or use Import project from link, the app downloads that file from the address you gave, following its redirects to other addresses. That site sees your IP address, as for any web request.
 - **Update check.** If you allow it (the app asks once; the switch is in Settings), each time it opens the app makes one normal HTTPS request to GitHub to read the latest version number, and reads the project's README there to keep the Discord and feedback links up to date. With Community effect packs added, it also checks GitHub once a day for changes to those packs. Nothing else is sent. GitHub sees your IP address, as for any web request.
 
-On a computer, while "Show in Discord status" is on, the app tells the Discord app on the same computer that AbsentMotion is open (no project details); nothing goes online from AbsentMotion for this.
+On a computer, while "Show in Discord status" is on, the app tells the Discord app on the same computer that EditorsHub is open (no project details); nothing goes online from EditorsHub for this.
 
 **Edit from phone** connects your computer and your phone directly over your own Wi-Fi while you use it. The connection is encrypted and starts only after you scanned or typed the code from the computer.
 
@@ -45,9 +45,9 @@ The app is not directed at children and collects nothing from anyone.
 
 ## License and source
 
-AbsentMotion is free and open source, released under the [Apache License 2.0](@license-file). Its source code is on the [project page on GitHub](@repo). The third-party software it uses (Skia, whisper.cpp, RNNoise, LAME, AndroidX Compose and others) and their licenses are listed in [THIRD_PARTY_NOTICES.md](@notices-file) and in the app: Settings, About, **Open source licenses**.
+EditorsHub is free and open source, released under the [Apache License 2.0](@license-file). Its source code is on the [project page on GitHub](@repo). The third-party software it uses (Skia, whisper.cpp, RNNoise, LAME, AndroidX Compose and others) and their licenses are listed in [THIRD_PARTY_NOTICES.md](@notices-file) and in the app: Settings, About, **Open source licenses**.
 
-AbsentMotion is an independent project. It is not affiliated with, endorsed by or sponsored by any other app maker; names of other products belong to their owners.
+EditorsHub is an independent project. It is not affiliated with, endorsed by or sponsored by any other app maker; names of other products belong to their owners.
 
 ## Questions
 

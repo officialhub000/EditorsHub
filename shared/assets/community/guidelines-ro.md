@@ -4,7 +4,7 @@ Tot ce apare în fila **Comunitate** e verificat de o persoană înainte de publ
 
 ## Ce poți distribui
 
-- Proiecte și presetări făcute de tine în AbsentMotion: editări, șabloane, intro-uri, animații de text, tranziții, combinații de efecte.
+- Proiecte și presetări făcute de tine în EditorsHub: editări, șabloane, intro-uri, animații de text, tranziții, combinații de efecte.
 - Editarea, proiectul, presetarea sau arta altcuiva, dacă îi menționezi: scrie în descriere cine le-a făcut.
 - Imagini, videoclipuri, muzică, sunete și fonturi, făcute de tine sau de cineva menționat în descriere.
 - Efecte scrise de tine sau efecte a căror licență îți permite să le distribui: spune în descriere de unde vin.
@@ -25,11 +25,11 @@ Tot ce apare în fila **Comunitate** e verificat de o persoană înainte de publ
 
 ## Bine de știut
 
-- Păstrează totul potrivit pentru oricine. AbsentMotion e folosit de oameni de toate vârstele.
+- Păstrează totul potrivit pentru oricine. EditorsHub e folosit de oameni de toate vârstele.
 - Pachetele de proiect pot avea până la 20 MB, presetările până la 1 MB, iar efectele până la 512 KB.
 - Fiecare efect are nevoie de o miniatură care îl arată, în două mărimi: una mică (192 × 192 WebP, statică sau animată de cel mult 3 secunde) și una mare (720 × 720 WebP), fiecare de cel mult 150 KB.
 - Elementele se distribuie sub CC BY 4.0: oricine le poate folosi și modifica dacă menționează cine le-a făcut.
 - Numele de pe elementul tău este numele de creator pe care îl scrii. Nu pune nimic personal în el.
 - Administratorul decide ce se publică și poate scoate un element oricând.
 - Ca să raportezi un element, folosește formularul de raportare din **Despre** sau serverul de Discord.
-- Dacă ceva făcut de tine a fost distribuit aici și vrei să fie scos, spune-ne pe serverul de Discord AbsentMotion (**Setări > Intră pe Discord**).
+- Dacă ceva făcut de tine a fost distribuit aici și vrei să fie scos, spune-ne pe serverul de Discord EditorsHub (**Setări > Intră pe Discord**).

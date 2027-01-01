@@ -3,7 +3,7 @@
   "name": "Photo Boost",
   "version": 1,
   "versionName": "1.0",
-  "creator": "AbsentMotion",
+  "creator": "EditorsHub",
   "description": "Makes a picture larger and cleaner. It uses its own small AI model, 4xLSDIRCompact C3 by Philip Hofmann (CC BY 4.0), which is downloaded once and runs on this device. Best on photos that are small or have been compressed.",
   "logo": "logo.svg",
   "api": 2,

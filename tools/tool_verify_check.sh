@@ -23,15 +23,15 @@ refused "$root" -PtoolVerificationOff=true assemble --dry-run
 gradle "$root" -PtoolVerificationOff=true :app:assembleUniversalDebug --dry-run > "$log" 2>&1 || { echo "FAIL: the developer build was refused"; tail -20 "$log"; exit 1; }
 echo "ok: developer build allowed"
 gradle "$root" -q -PtoolVerificationOff=true :app:generateUniversalDebugBuildConfig
-grep -q "TOOL_VERIFY_OFF = true" android/build/generated/source/buildConfig/universal/debug/app/absentmotion/BuildConfig.java || { echo "FAIL: the developer build keeps verification on"; exit 1; }
+grep -q "TOOL_VERIFY_OFF = true" android/build/generated/source/buildConfig/universal/debug/app/editorshub/BuildConfig.java || { echo "FAIL: the developer build keeps verification on"; exit 1; }
 gradle "$root" -q :app:generateUniversalReleaseBuildConfig :app:generateUniversalDebugBuildConfig
-grep -q "TOOL_VERIFY_OFF = false" android/build/generated/source/buildConfig/universal/release/app/absentmotion/BuildConfig.java || { echo "FAIL: release BuildConfig"; exit 1; }
-grep -q "TOOL_VERIFY_OFF = false" android/build/generated/source/buildConfig/universal/debug/app/absentmotion/BuildConfig.java || { echo "FAIL: debug BuildConfig without the switch"; exit 1; }
+grep -q "TOOL_VERIFY_OFF = false" android/build/generated/source/buildConfig/universal/release/app/editorshub/BuildConfig.java || { echo "FAIL: release BuildConfig"; exit 1; }
+grep -q "TOOL_VERIFY_OFF = false" android/build/generated/source/buildConfig/universal/debug/app/editorshub/BuildConfig.java || { echo "FAIL: debug BuildConfig without the switch"; exit 1; }
 echo "ok: release and normal debug builds check tool signatures"
-grep -q "TESTER = false" android/build/generated/source/buildConfig/universal/release/app/absentmotion/BuildConfig.java || { echo "FAIL: release BuildConfig is a tester build"; exit 1; }
+grep -q "TESTER = false" android/build/generated/source/buildConfig/universal/release/app/editorshub/BuildConfig.java || { echo "FAIL: release BuildConfig is a tester build"; exit 1; }
 gradle "$root" -q -PtesterBuild=true :app:generateUniversalReleaseBuildConfig
-b=android/build/generated/source/buildConfig/universal/release/app/absentmotion/BuildConfig.java
-grep -q "TOOL_VERIFY_OFF = true" "$b" && grep -q "TESTER = true" "$b" && grep -q '"app.absentmotion.tester"' "$b" || { echo "FAIL: tester release BuildConfig"; exit 1; }
+b=android/build/generated/source/buildConfig/universal/release/app/editorshub/BuildConfig.java
+grep -q "TOOL_VERIFY_OFF = true" "$b" && grep -q "TESTER = true" "$b" && grep -q '"app.editorshub.tester"' "$b" || { echo "FAIL: tester release BuildConfig"; exit 1; }
 gradle "$root" -q :app:generateUniversalReleaseBuildConfig
-grep -q "TESTER = false" "$b" && grep -q '"app.absentmotion"' "$b" || { echo "FAIL: release BuildConfig after a tester build"; exit 1; }
+grep -q "TESTER = false" "$b" && grep -q '"app.editorshub"' "$b" || { echo "FAIL: release BuildConfig after a tester build"; exit 1; }
 echo "ok: tester builds are a separate app with verification off"
