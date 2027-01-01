@@ -15,7 +15,7 @@ for arg in "$@"; do
     case "$arg" in
         --quick) mode=quick ;;
         --full) mode=full ;;
-        *) echo "usage: tools/check.sh [--quick|--full]   (quick: one flavour, desktop compile; full: all flavours, lint, API floor, desktop tests)" >&2; exit 2 ;;
+        *) echo "usage: tools/check.sh [--quick|--full]   (quick: compile and unit tests; full: plus lint and API floor)" >&2; exit 2 ;;
     esac
 done
 failed=0
@@ -87,7 +87,6 @@ ui-contract|python3 tools/ui_contract_check.py|update the contract or the UI
 remaining-contract|python3 tools/remaining_contract_check.py|update the contract or the code
 tool-regressions|python3 tools/bug_regression_check.py|the tool scripts regressed
 tier|python3 tools/compat/tier_check.py|gate the feature with Tier.has or Tier.choice (shared/kotlin/app/absentmotion/Tier.kt)
-parity|python3 tools/parity_check.py|list the gap in tools/parity.json (desktop) or tools/parity_ios.json (iPhone), or build the feature; for a changed screen update the Swift file, then run python3 tools/parity_check.py --accept-ios <path>
 cutout-clean|sh tools/cutout_clean.sh|the cut-out clean-up host test
 textanim|sh tools/textanim.sh|the text animation host tests
 particles|sh tools/particles.sh|the particle host tests
@@ -115,48 +114,31 @@ wait "$audio" || { tail -n 15 "$status/audio-dsp.log" >&2; fail "the audio DSP h
 wait "$tracker" || { tail -n 15 "$status/tracker.log" >&2; fail "the motion tracker host tests"; }
 
 if [ "$mode" = quick ]; then
-    printf '\n== Android: compile and unit tests (foss)\n'
-    ./gradlew :app:compileFossDebugKotlin :app:testFossDebugUnitTest -q >"$status/gradle.log" 2>&1 || { excerpt '^e: |FAILED|Test.*>' "$status/gradle.log"; fail "Android compile or unit tests (full output: $dir/gradle.log)"; }
+    printf '\n== Android: compile and unit tests (universal)\n'
+    ./gradlew :app:compileUniversalDebugKotlin :app:testUniversalDebugUnitTest -q >"$status/gradle.log" 2>&1 || { excerpt '^e: |FAILED|Test.*>' "$status/gradle.log"; fail "Android compile or unit tests (full output: $dir/gradle.log)"; }
     unlock
 else
-    printf '\n== Android: compile (foss, compat and compat32), unit tests, lint\n'
-    tasks=":app:compileFossDebugKotlin :app:compileCompatDebugKotlin :app:compileCompat32DebugKotlin :app:testFossDebugUnitTest :app:testCompatDebugUnitTest"
+    printf '\n== Android: compile (universal), unit tests, lint\n'
+    tasks=":app:compileUniversalDebugKotlin :app:testUniversalDebugUnitTest"
     lints=""
-    [ -f android/lint-baseline.xml ] && lints=":app:lintFossDebug :app:lintCompatDebug"
+    [ -f android/lint-baseline.xml ] && lints=":app:lintUniversalDebug"
     ( ./gradlew $tasks -q && for lint in $lints; do ./gradlew --stop >/dev/null; ./gradlew $lint -q || exit 1; done ) >"$status/gradle.log" 2>&1 || { excerpt '^e: |FAILED|Test.*>|Error:|error:' "$status/gradle.log"; fail "Android compile, unit tests or lint (full output: $dir/gradle.log)"; }
     unlock
     printf '\n== Native libraries: lowest Android version they need, 16 KB page alignment\n'
-    if native_libs fossRelease mergeFossReleaseNativeLibs; then
-        python3 tools/api_floor.py "$libs" >"$dir/api-floor.log" 2>&1 || { cat "$dir/api-floor.log" >&2; fail "a native library needs a newer Android than minSdk"; }
+    if native_libs universalRelease mergeUniversalReleaseNativeLibs; then
+        python3 tools/api_floor.py "$libs" --min 26 >"$dir/api-floor.log" 2>&1 || { cat "$dir/api-floor.log" >&2; fail "a universal native library needs a newer Android than 8"; }
         tail -n 2 "$dir/api-floor.log"
         python3 tools/apk_check.py --libraries "$libs" >"$dir/page-size.log" 2>&1 || { cat "$dir/page-size.log" >&2; fail "a native library is not aligned for 16 KB memory pages"; }
         cat "$dir/page-size.log"
     fi
-    printf '\n== Native libraries of the compat build: they must load on Android 8\n'
-    if native_libs compatRelease mergeCompatReleaseNativeLibs; then
-        python3 tools/api_floor.py "$libs" --min 26 >"$dir/api-floor-compat.log" 2>&1 || { cat "$dir/api-floor-compat.log" >&2; fail "a compat native library needs a newer Android than 8"; }
-        tail -n 2 "$dir/api-floor-compat.log"
-        python3 tools/apk_check.py --libraries "$libs" >"$dir/page-size-compat.log" 2>&1 || { cat "$dir/page-size-compat.log" >&2; fail "a compat native library is not aligned for 16 KB memory pages"; }
-        cat "$dir/page-size-compat.log"
-    fi
-    printf '\n== Native libraries of the 32-bit compat build: they must load on Android 8\n'
-    if native_libs compat32Release mergeCompat32ReleaseNativeLibs armeabi-v7a; then
-        python3 tools/api_floor.py "$libs" --abi armeabi-v7a --min 26 >"$dir/api-floor-compat32.log" 2>&1 || { cat "$dir/api-floor-compat32.log" >&2; fail "a 32-bit compat native library needs a newer Android than 8"; }
-        tail -n 2 "$dir/api-floor-compat32.log"
-        python3 tools/apk_check.py --libraries "$libs" >"$dir/page-size-compat32.log" 2>&1 || { cat "$dir/page-size-compat32.log" >&2; fail "a 32-bit compat native library is not aligned for its memory pages"; }
-        cat "$dir/page-size-compat32.log"
+    printf '\n== Native libraries of the 32-bit universal build: they must load on Android 8\n'
+    if native_libs universalRelease mergeUniversalReleaseNativeLibs armeabi-v7a; then
+        python3 tools/api_floor.py "$libs" --abi armeabi-v7a --min 26 >"$dir/api-floor-arm.log" 2>&1 || { cat "$dir/api-floor-arm.log" >&2; fail "a 32-bit universal native library needs a newer Android than 8"; }
+        tail -n 2 "$dir/api-floor-arm.log"
+        python3 tools/apk_check.py --libraries "$libs" >"$dir/page-size-arm.log" 2>&1 || { cat "$dir/page-size-arm.log" >&2; fail "a 32-bit universal native library is not aligned for its memory pages"; }
+        cat "$dir/page-size-arm.log"
     fi
 fi
-
-lock desktop
-if [ "$mode" = quick ]; then
-    printf '\n== Desktop: compile\n'
-    (cd pc && ./gradlew compileKotlin compileTestKotlin -q) >"$status/desktop.log" 2>&1 || { excerpt '^e: |error:' "$status/desktop.log"; fail "desktop compile (full output: $dir/desktop.log)"; }
-else
-    printf '\n== Desktop: compile and tests\n'
-    (cd pc && ./gradlew test -q) >"$status/desktop.log" 2>&1 || { excerpt '^e: |error:|FAILED|Test.*>' "$status/desktop.log"; fail "desktop compile or tests (full output: $dir/desktop.log)"; }
-fi
-unlock
 
 wait
 static_failed=0

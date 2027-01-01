@@ -13,8 +13,6 @@ plugins {
 }
 
 val appVersion = Properties().apply { rootProject.file("version.properties").inputStream().use { load(it) } }
-val appAbi = providers.gradleProperty("amAbi").getOrElse("arm64-v8a")
-require(appAbi in setOf("arm64-v8a", "x86_64")) { "amAbi must be arm64-v8a or x86_64, not $appAbi" }
 val toolVerificationOff = providers.gradleProperty("toolVerificationOff").orNull == "true"
 val testCopy = providers.gradleProperty("amTest").orNull == "true"
 val testerBuild = providers.gradleProperty("testerBuild").orNull == "true"
@@ -112,27 +110,6 @@ android {
 
     flavorDimensions += "distribution"
     productFlavors {
-        create("foss") {
-            dimension = "distribution"
-            manifestPlaceholders["variant"] = "foss"
-            ndk { abiFilters += appAbi }
-        }
-        create("compat") {
-            dimension = "distribution"
-            manifestPlaceholders["variant"] = "compat"
-            minSdk = 26
-            ndk { abiFilters += appAbi }
-            buildConfigField("boolean", "COMPATIBLE", "true")
-            externalNativeBuild { cmake { arguments += "-DAM_COMPAT=ON" } }
-        }
-        create("compat32") {
-            dimension = "distribution"
-            manifestPlaceholders["variant"] = "compat32"
-            minSdk = 26
-            ndk { abiFilters += "armeabi-v7a" }
-            buildConfigField("boolean", "COMPATIBLE", "true")
-            externalNativeBuild { cmake { arguments += "-DAM_COMPAT=ON" } }
-        }
         create("universal") {
             dimension = "distribution"
             manifestPlaceholders["variant"] = "universal"
@@ -149,22 +126,11 @@ android {
             res.directories += "../shared/res"
             if (testModels != null) assets.directories += testModelAssets.get().asFile.path
         }
-        named("compat") {
-            kotlin.directories += "src/foss/kotlin"
-            assets.directories += "src/foss/assets"
-        }
         named("universal") {
-            kotlin.directories += "src/foss/kotlin"
-            assets.directories += "src/foss/assets"
+            kotlin.directories += "src/universal/kotlin"
+            assets.directories += "src/universal/assets"
         }
-        named("testCompat") { kotlin.directories += "src/testFoss/kotlin" }
-        named("compat32") {
-            kotlin.directories += "src/foss/kotlin"
-            assets.directories += "src/foss/assets"
-            res.directories += "src/compat/res"
-            manifest.srcFile("src/compat/AndroidManifest.xml")
-        }
-        named("testCompat32") { kotlin.directories += "src/testFoss/kotlin" }
+        named("testUniversal") { kotlin.directories += "src/testUniversal/kotlin" }
     }
 }
 
@@ -219,7 +185,7 @@ val packLanguages = tasks.register<PackLanguages>("packLanguages") {
 
 val packLanguagesCompat = tasks.register<PackLanguages>("packLanguagesCompat") {
     source.set(rootProject.layout.projectDirectory.dir("shared/assets"))
-    slow.set(layout.projectDirectory.dir("src/compat/slow-assets"))
+    slow.set(layout.projectDirectory.dir("src/universal/slow-assets"))
     output.set(layout.buildDirectory.dir("generated/amAssetsCompat"))
 }
 
@@ -236,7 +202,7 @@ abstract class StartProfile : DefaultTask() {
 
 androidComponents {
     onVariants { variant ->
-        val pack = if (variant.flavorName?.startsWith("compat") == true || variant.flavorName == "universal") packLanguagesCompat else packLanguages
+        val pack = if (variant.flavorName == "universal") packLanguagesCompat else packLanguages
         variant.sources.assets?.addGeneratedSourceDirectory(pack, PackLanguages::output)
         if (variant.buildType == "release") {
             val name = variant.name.replaceFirstChar(Char::uppercase)
@@ -256,8 +222,8 @@ tasks.withType<Test>().configureEach {
     inputs.dir("../shared/assets").withPropertyName("mainAssets").withPathSensitivity(PathSensitivity.RELATIVE)
     inputs.dir("../shared/res").withPropertyName("mainRes").withPathSensitivity(PathSensitivity.RELATIVE)
     inputs.dir("../testdata").withPropertyName("testData").withPathSensitivity(PathSensitivity.RELATIVE)
-    inputs.dir("src/compat/slow-assets").withPropertyName("slowAssets").withPathSensitivity(PathSensitivity.RELATIVE)
-    inputs.files("build.gradle.kts", "../version.properties", "src/main/res/xml/locales_config.xml", "src/foss/assets").withPropertyName("filesTheTestsRead").withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.dir("src/universal/slow-assets").withPropertyName("slowAssets").withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.files("build.gradle.kts", "../version.properties", "src/main/res/xml/locales_config.xml", "src/universal/assets").withPropertyName("filesTheTestsRead").withPathSensitivity(PathSensitivity.RELATIVE)
     inputs.files(fileTree("build/hostfx") { include("libamfx.*") }, fileTree("build/hostjs") { include("libamtool.*") }, fileTree("build/hostpivot") { include("libampivot.*") }, fileTree("../build/tracker-host") { include("libtracker_host.so") })
         .withPropertyName("hostLibraries").withPathSensitivity(PathSensitivity.RELATIVE)
 }

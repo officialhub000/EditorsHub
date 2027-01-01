@@ -23,7 +23,7 @@ from sdk import PACKAGE, adb_command
 
 ROOT = Path(__file__).resolve().parents[1]
 PACK = ROOT / "shared/assets/effects"
-SLOW = ROOT / "android/src/compat/slow-assets/effects/thumb"
+SLOW = ROOT / "android/src/universal/slow-assets/effects/thumb"
 SHOWCASE = json.loads((ROOT / "tools/effect_showcase.json").read_text())
 ADB = adb_command()
 PKG = PACKAGE

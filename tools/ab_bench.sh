@@ -11,7 +11,7 @@ data=/sdcard/Android/data/$pkg/files
 [ -d "$files" ] || { echo "no file set in $files: make it with tools/ab_files.sh $files <windows media samples>"; exit 1; }
 mkdir -p "$results"
 if [ -z "${AB_NO_BUILD:-}" ]; then
-  (cd "$root" && ./gradlew -q :app:assembleFossDebug)
+  (cd "$root" && ./gradlew -q :app:assembleUniversalDebug)
   cp "$root/android/build/outputs/apk/foss/debug/app-foss-debug.apk" "$results/app.apk"
 fi
 "${adb[@]}" install -r -t "$results/app.apk" >/dev/null

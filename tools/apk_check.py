@@ -139,7 +139,7 @@ def asset_packaging(path, compatible):
             raise ValueError("the effect pictures are missing from the assets")
         for name in thumbs if compatible else []:
             if any(time < 80 for time in frame_times(archive.read(name))):
-                raise ValueError(f"{name} plays faster than 12 frames a second: the Compatible build takes its moving pictures from android/src/compat/slow-assets")
+                raise ValueError(f"{name} plays faster than 12 frames a second: the Compatible build takes its moving pictures from android/src/universal/slow-assets")
     return len(packs)
 
 

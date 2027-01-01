@@ -1,3 +1,0 @@
-rememberShapePicture
-videoStripPicture
-rememberModelFacts
