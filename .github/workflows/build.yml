@@ -244,14 +244,24 @@ jobs:
       - name: Rebuild the universal APK with apktool
         run: |
           java -jar /tmp/apktool.jar d -f -o /tmp/universal-apktool android/build/outputs/apk/universal/release/*.apk
+          sed -i 's/^doNotCompress:.*/doNotCompress:/' /tmp/universal-apktool/apktool.yml
+          grep -q '^doNotCompress:' /tmp/universal-apktool/apktool.yml || printf '\ndoNotCompress:\n' >> /tmp/universal-apktool/apktool.yml
+          sed -i '/^doNotCompress:/a - so\n- arsc\n- resources.arsc' /tmp/universal-apktool/apktool.yml
           java -jar /tmp/apktool.jar b /tmp/universal-apktool -o /tmp/app-universal-apktool-unsigned.apk
-      - name: Align, check and sign the apktool APK
+      - name: Align the apktool APK
+        run: $ANDROID_HOME/build-tools/37.0.0/zipalign -P 16 -f 4 /tmp/app-universal-apktool-unsigned.apk /tmp/app-universal-apktool-aligned.apk
+      - name: Check the apktool APK packaging
         run: |
-          $ANDROID_HOME/build-tools/37.0.0/zipalign -P 16 -f 4 /tmp/app-universal-apktool-unsigned.apk /tmp/app-universal-apktool-aligned.apk
-          python3 tools/apk_check.py --unsigned --multi-abi /tmp/app-universal-apktool-aligned.apk
-          test -f ~/.android/debug.keystore || keytool -genkeypair -v -keystore ~/.android/debug.keystore -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -dname "CN=Android Debug,O=Android,C=US"
-          $ANDROID_HOME/build-tools/37.0.0/apksigner sign --ks ~/.android/debug.keystore --ks-pass pass:android --key-pass pass:android --out /tmp/app-universal-apktool.apk /tmp/app-universal-apktool-aligned.apk
-          $ANDROID_HOME/build-tools/37.0.0/apksigner verify --verbose /tmp/app-universal-apktool.apk
+          python3 tools/apk_check.py --unsigned --multi-abi /tmp/app-universal-apktool-aligned.apk || {
+            python3 -c "import zipfile; z=zipfile.ZipFile('/tmp/app-universal-apktool-aligned.apk'); bad=[(i.filename,i.compress_type) for i in z.infolist() if i.filename=='resources.arsc' or (i.filename.startswith('lib/') and i.filename.endswith('.so'))]; print('::error title=apktool-diag::entries='+repr(bad[:6])+' total='+str(len(bad)))"
+            exit 1
+          }
+      - name: Sign the apktool APK
+        run: |
+          test -f /tmp/android-debug.keystore || keytool -genkeypair -v -keystore /tmp/android-debug.keystore -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -dname "CN=Android Debug,O=Android,C=US"
+          $ANDROID_HOME/build-tools/37.0.0/apksigner sign --ks /tmp/android-debug.keystore --ks-pass pass:android --key-pass pass:android --out /tmp/app-universal-apktool.apk /tmp/app-universal-apktool-aligned.apk
+      - name: Verify the apktool APK signature
+        run: $ANDROID_HOME/build-tools/37.0.0/apksigner verify --verbose /tmp/app-universal-apktool.apk
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: universal-apktool
