@@ -324,7 +324,7 @@ object CrashLogs {
             ).joinToString(", ", "Device: ")
             lines += "GPU: ${gpu.ifEmpty { "not started yet" }}"
             val settings = app.getSharedPreferences("settings", Context.MODE_PRIVATE)
-            val flavour = when (BuildConfig.FLAVOR) { "foss" -> "Latest"; "compat" -> "Compatible"; "compat32" -> "Compatible 32-bit"; else -> BuildConfig.FLAVOR }
+            val flavour = when (BuildConfig.FLAVOR) { "foss" -> "Latest"; "compat" -> "Compatible"; "compat32" -> "Compatible 32-bit"; "universal" -> "Universal"; else -> BuildConfig.FLAVOR }
             val reader = if (runCatching { MediaReader.ffamp(app) }.getOrDefault(false)) "FFamp" else "system decoder"
             lines += "App: $flavour, media reader $reader, preview ${PreviewQuality.of(settings.getString("previewQuality", null), settings.getBoolean("lowQualityPreview", false)).name}"
         }

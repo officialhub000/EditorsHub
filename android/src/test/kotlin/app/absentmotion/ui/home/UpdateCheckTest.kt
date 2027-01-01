@@ -163,12 +163,15 @@ class UpdateCheckTest {
         assertNull(apk("v4.1.4", "4.1.4", "1000", "debug"))
         assertEquals("AbsentMotion-4.1.4-compatible.apk", apk("v4.1.4", "4.1.4", "1000", "compat")?.name)
         assertEquals("AbsentMotion-4.1.4-compatible-32bit.apk", apk("v4.1.4", "4.1.4", "1000", "compat32")?.name)
+        assertEquals("AbsentMotion-4.1.4-universal.apk", apk("v4.1.4", "4.1.4", "1000", "universal")?.name)
     }
 
     @Test fun anX86DeviceTakesTheX86Apk() {
         assertEquals("AbsentMotion-5.0.0-foss-x86_64.apk", apkName("5.0.0", "foss", "x86_64"))
         assertEquals("AbsentMotion-5.0.0-compatible-x86_64.apk", apkName("5.0.0", "compat", "x86_64"))
         assertEquals("AbsentMotion-5.0.0-compatible-32bit.apk", apkName("5.0.0", "compat32", "x86_64"))
+        assertEquals("AbsentMotion-5.0.0-universal.apk", apkName("5.0.0", "universal", "x86_64"))
+        assertEquals("AbsentMotion-5.0.0-universal.apk", apkName("5.0.0", "universal", "arm64-v8a"))
         assertEquals("AbsentMotion-5.0.0-foss.apk", apkName("5.0.0", "foss", "arm64-v8a"))
         assertEquals("AbsentMotion-5.0.0-foss.apk", apkName("5.0.0", "foss"))
         val tag = "v5.0.0"

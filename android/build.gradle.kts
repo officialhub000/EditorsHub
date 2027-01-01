@@ -133,6 +133,14 @@ android {
             buildConfigField("boolean", "COMPATIBLE", "true")
             externalNativeBuild { cmake { arguments += "-DAM_COMPAT=ON" } }
         }
+        create("universal") {
+            dimension = "distribution"
+            manifestPlaceholders["variant"] = "universal"
+            minSdk = 26
+            ndk { abiFilters += setOf("arm64-v8a", "armeabi-v7a", "x86_64") }
+            buildConfigField("boolean", "COMPATIBLE", "true")
+            externalNativeBuild { cmake { arguments += "-DAM_COMPAT=ON" } }
+        }
     }
 
     sourceSets {
@@ -142,6 +150,10 @@ android {
             if (testModels != null) assets.directories += testModelAssets.get().asFile.path
         }
         named("compat") {
+            kotlin.directories += "src/foss/kotlin"
+            assets.directories += "src/foss/assets"
+        }
+        named("universal") {
             kotlin.directories += "src/foss/kotlin"
             assets.directories += "src/foss/assets"
         }
@@ -224,7 +236,7 @@ abstract class StartProfile : DefaultTask() {
 
 androidComponents {
     onVariants { variant ->
-        val pack = if (variant.flavorName?.startsWith("compat") == true) packLanguagesCompat else packLanguages
+        val pack = if (variant.flavorName?.startsWith("compat") == true || variant.flavorName == "universal") packLanguagesCompat else packLanguages
         variant.sources.assets?.addGeneratedSourceDirectory(pack, PackLanguages::output)
         if (variant.buildType == "release") {
             val name = variant.name.replaceFirstChar(Char::uppercase)

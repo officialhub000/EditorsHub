@@ -71,7 +71,7 @@ def library_alignment(paths):
     return count, " and ".join(f"{page // 1024} KB" for page in sorted(pages))
 
 
-def zip_packaging(path, extract):
+def zip_packaging(path, extract, multi_abi=False):
     with zipfile.ZipFile(path) as archive, path.open("rb") as source:
         names = archive.namelist()
         if len(names) != len(set(names)):
@@ -106,6 +106,10 @@ def zip_packaging(path, extract):
                 raise ValueError(f"{entry.filename}: direct loading requires uncompressed, {page // 1024} KB aligned libraries")
         if not libraries:
             raise ValueError("no native libraries")
+        if multi_abi:
+            if abis != {"arm64-v8a", "armeabi-v7a", "x86_64"}:
+                raise ValueError(f"expected all three native ABIs, found {', '.join(sorted(abis))}")
+            return libraries, ", ".join(sorted(abis))
         if len(abis) != 1:
             raise ValueError(f"expected one native ABI, found {', '.join(sorted(abis))}")
     return libraries, abis.pop()
@@ -139,7 +143,7 @@ def asset_packaging(path, compatible):
     return len(packs)
 
 
-def check(path, build_tools, unsigned, max_api, signer=None):
+def check(path, build_tools, unsigned, max_api, signer=None, multi_abi=False):
     badging = run(build_tools / "aapt2", "dump", "badging", path)
     package = re.search(r"^package: name='([^']+)' versionCode='(\d+)' versionName='([^']+)'", badging, re.M)
     minimum = re.search(r"^(?:sdkVersion|minSdkVersion):'(\d+)'", badging, re.M)
@@ -152,7 +156,7 @@ def check(path, build_tools, unsigned, max_api, signer=None):
     if re.search(r":(?:debuggable|testOnly)\([^\n]*=true", manifest):
         raise ValueError("release APK must not be debuggable or test-only")
     extract = not re.search(r":extractNativeLibs\([^\n]*=false", manifest)
-    libraries, abi = zip_packaging(path, extract)
+    libraries, abi = zip_packaging(path, extract, multi_abi)
     packs = asset_packaging(path, api < 33)
     run(build_tools / "zipalign", "-c", "-P", "16", "4", path)
     certificate = None
@@ -177,6 +181,7 @@ def main():
     parser = argparse.ArgumentParser(description="Check release APK identity, signatures, ZIP packaging and 16 KB ELF alignment")
     parser.add_argument("apks", type=Path, nargs="+", help="APKs, or with --libraries .so files and folders of them")
     parser.add_argument("--unsigned", action="store_true")
+    parser.add_argument("--multi-abi", action="store_true", help="expect a universal APK with all three native ABIs")
     parser.add_argument("--max-api", type=int, default=37)
     parser.add_argument("--signer", help="expected signing certificate SHA-256 (default: RELEASE_SIGNER in UpdateSource.kt)")
     parser.add_argument("--any-signer", action="store_true", help="accept any single signing certificate, for test keys")
@@ -198,7 +203,7 @@ def main():
         signer = None if args.unsigned or args.any_signer else (args.signer or release_signer()).lower()
         for path in args.apks:
             try:
-                identities.append(check(path, build_tools, args.unsigned, args.max_api, signer))
+                identities.append(check(path, build_tools, args.unsigned, args.max_api, signer, args.multi_abi))
             except (OSError, ValueError, zipfile.BadZipFile, struct.error) as error:
                 raise ValueError(f"{path.name}: {error}") from error
         if len(set(identities)) != 1:
