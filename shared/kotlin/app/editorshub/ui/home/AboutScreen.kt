@@ -63,9 +63,8 @@ import app.editorshub.ui.HoldName
 
 internal const val HOME_PAGE ="https://github.com/officialhub000/EditorsHub"
 internal val UPDATE_HOME = if (app.editorshub.BuildConfig.TESTER) "$HOME_PAGE-Testing" else HOME_PAGE
-internal const val WEBSITE = "https://absentmotion.com/"
-internal const val TIKTOK = "https://www.tiktok.com/@editorshubapp"
-internal const val YOUTUBE = "https://www.youtube.com/@editorshub"
+internal const val INSTAGRAM = "https://www.instagram.com/official.hub.000"
+internal const val GITHUB_PROFILE = "https://github.com/officialhub000"
 
 internal const val LICENCES_ASSET = "licenses.txt"
 
@@ -127,8 +126,6 @@ internal fun AboutPage(onClose: () -> Unit, onLicences: () -> Unit, onWhatsNew: 
                 Body(it)
             }
             Spacer(Modifier.height(20.dp))
-            DiscordButton()
-            Spacer(Modifier.height(12.dp))
             Row(
                 Modifier.fillMaxWidth().height(44.dp).clip(RowShape).background(Am.Card).clickable(onClick = onLicences).padding(start = 15.dp, end = 7.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -139,11 +136,9 @@ internal fun AboutPage(onClose: () -> Unit, onLicences: () -> Unit, onWhatsNew: 
             Spacer(Modifier.height(24.dp))
             Link(stringResource(R.string.project_home_page), HOME_PAGE)
             Spacer(Modifier.height(16.dp))
-            Link(stringResource(R.string.about_website), WEBSITE)
-            Spacer(Modifier.height(24.dp))
             Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp)) {
-                BrandButton("TikTok", HomeIcons.TikTok, androidx.compose.ui.graphics.Color.Black, TIKTOK, Modifier.weight(1f))
-                BrandButton("YouTube", HomeIcons.YouTube, YouTubeRed, YOUTUBE, Modifier.weight(1f))
+                BrandButton("Instagram", HomeIcons.Instagram, InstagramPink, INSTAGRAM, Modifier.weight(1f))
+                BrandButton("GitHub", HomeIcons.GitHub, GitHubBlack, GITHUB_PROFILE, Modifier.weight(1f))
             }
             Spacer(Modifier.height(24.dp))
         }
@@ -153,12 +148,8 @@ internal fun AboutPage(onClose: () -> Unit, onLicences: () -> Unit, onWhatsNew: 
 
 private val RowShape = RoundedCornerShape(7.dp)
 
-private val DiscordBlue = androidx.compose.ui.graphics.Color(0xFF5865F2)
-private val YouTubeRed = androidx.compose.ui.graphics.Color(0xFFE60000)
-
-@Composable
-internal fun DiscordButton(modifier: Modifier = Modifier) =
-    BrandButton(stringResource(R.string.join_discord), HomeIcons.Discord, DiscordBlue, rememberReportLinks().discord, modifier.fillMaxWidth())
+private val InstagramPink = androidx.compose.ui.graphics.Color(0xFFC13584)
+private val GitHubBlack = androidx.compose.ui.graphics.Color(0xFF171515)
 
 @Composable
 private fun BrandButton(label: String, icon: ImageVector, color: androidx.compose.ui.graphics.Color, url: String, modifier: Modifier) {

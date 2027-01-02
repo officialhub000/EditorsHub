@@ -19,12 +19,6 @@
   <a href="https://absentmotion.com/effects/index.html"><img alt="All effects" src="https://img.shields.io/badge/All-effects-2b2b33?style=for-the-badge"></a>
   <a href="https://github.com/officialhub000/EditorsHub/releases"><img alt="All versions" src="https://img.shields.io/badge/All-versions-2b2b33?style=for-the-badge"></a>
 </p>
-<p align="center">
-  <a href="https://discord.gg/xXEHj8Sx8X"><img alt="Join the Discord" src="https://img.shields.io/badge/Discord-Join%20the%20EditorsHub%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white"></a>
-  <br>
-  <sub>Found a bug or have an idea? Come tell us on Discord.</sub>
-</p>
-
 EditorsHub is a free, open-source alternative to CapCut and Alight Motion: a motion graphics, animation and video
 editor for Android phones, tablets and Chromebooks. Everything runs on your device and it works without
 an internet connection. There is no subscription, no account and no advertising, and your projects never leave your device.
